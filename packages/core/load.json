@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-20T13:27:39.465Z",
+  "machine": "AMD Ryzen 9 8940HX with Radeon Graphics, win32 x64, Node v24.14.0",
+  "note": "Public API on a local Postgres 17, all orders placed at the same moment, no network time.",
+  "rows": [
+    {
+      "case": "15 orders, 5 riders",
+      "runs": 3,
+      "orders": 45,
+      "delivered": 45,
+      "needsDecision": 0,
+      "stillOpen": 0,
+      "refused": 0,
+      "proofsVerified": 45,
+      "shelvesOversold": 0,
+      "orderMsP50": 910,
+      "orderMsP95": 1280,
+      "plannerMsP50": 215,
+      "plannerMsP95": 399,
+      "allPlannedMsMax": 1324,
+      "rushMsMax": 1922
+    },
+    {
+      "case": "30 orders, 8 riders",
+      "runs": 3,
+      "orders": 90,
+      "delivered": 90,
+      "needsDecision": 0,
+      "stillOpen": 0,
+      "refused": 0,
+      "proofsVerified": 90,
+      "shelvesOversold": 0,
+      "orderMsP50": 1924,
+      "orderMsP95": 3485,
+      "plannerMsP50": 218,
+      "plannerMsP95": 320,
+      "allPlannedMsMax": 4175,
+      "rushMsMax": 5659
+    },
+    {
+      "case": "15 orders, 5 riders, scarce stock",
+      "runs": 3,
+      "orders": 45,
+      "delivered": 45,
+      "needsDecision": 0,
+      "stillOpen": 0,
+      "refused": 0,
+      "proofsVerified": 45,
+      "shelvesOversold": 0,
+      "orderMsP50": 1775,
+      "orderMsP95": 2840,
+      "plannerMsP50": 46,
+      "plannerMsP95": 1232,
+      "allPlannedMsMax": 3543,
+      "rushMsMax": 4522
+    }
+  ]
+}

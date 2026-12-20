@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@kiranaq/design-system/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--kq-bg);
+  --color-sunken: var(--kq-sunken);
+  --color-card: var(--kq-card);
+  --color-raised: var(--kq-raised);
+  --color-line: var(--kq-line);
+  --color-line-strong: var(--kq-line-strong);
+  --color-ink: var(--kq-ink);
+  --color-muted: var(--kq-muted);
+  --color-faint: var(--kq-faint);
+  --color-accent: var(--kq-accent);
+  --color-on-accent: var(--kq-on-accent);
+  --color-accent-soft: var(--kq-accent-soft);
+  --color-inverse: var(--kq-inverse);
+  --color-on-inverse: var(--kq-on-inverse);
+  --radius-control: var(--kq-radius-control);
+  --radius-card: var(--kq-radius-card);
+  --font-sans: var(--font-geist-sans), "Noto Sans Devanagari", "Noto Sans Kannada", "Nirmala UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
+}
+
+@layer base {
+  * { border-color: var(--kq-line); }
+  html { background: var(--kq-bg); color: var(--kq-ink); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 600; letter-spacing: -0.022em; line-height: 1.15; }
+  p { text-wrap: pretty; }
+  button, [role="button"], label, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--kq-ink); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--kq-accent); color: var(--kq-on-accent); }
+  table { border-collapse: collapse; width: 100%; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+@utility shimmer { background: var(--kq-line); animation: kq-pulse 1.4s ease-in-out infinite; }
+
+/* Hatching marks a second series where colour alone would have to carry it. */
+.kq-route { fill: none; stroke: var(--kq-accent); stroke-linecap: round; stroke-linejoin: round; }
+.kq-route-case { fill: none; stroke: var(--kq-ink); stroke-linecap: round; stroke-linejoin: round; }
+.dark .kq-route-case { stroke: transparent; }
+.kq-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: kq-draw var(--dur, 1.6s) cubic-bezier(0.4, 0, 0.1, 1) var(--delay, 0s) forwards; }
+.kq-pop { opacity: 0; animation: kq-pop 0.28s cubic-bezier(0.2, 0, 0, 1) var(--delay, 0s) forwards; }
+@keyframes kq-draw { to { stroke-dashoffset: 0; } }
+@keyframes kq-pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes kq-pulse { 50% { opacity: 0.45; } }
+
+[data-state="open"].kq-fade { animation: kq-fade 0.14s ease-out; }
+[data-state="open"].kq-sheet { animation: kq-sheet 0.2s cubic-bezier(0.2, 0, 0, 1); }
+@keyframes kq-fade { from { opacity: 0; } }
+@keyframes kq-sheet { from { transform: translateX(24px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Street tiles in greyscale, so the only colour on a map is the route. */
+.maplibregl-map { font: inherit !important; background: var(--kq-sunken) !important; }
+.maplibregl-canvas { filter: grayscale(1) contrast(0.95); }
+.dark .maplibregl-canvas { filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9); }
+.maplibregl-ctrl-attrib { font-size: 11px !important; }
+
+@media print { .no-print { display: none !important; } }

@@ -1,0 +1,295 @@
+{
+ "measuredAt": "2026-12-20T10:55:02.605Z",
+ "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+ "runtime": "node v24.14.0",
+ "results": [
+  {
+   "orders": 4,
+   "riders": 2,
+   "shops": 4,
+   "lanes": 30,
+   "firstSeed": 1000,
+   "scarce": false,
+   "variablesMedian": 28,
+   "tripGenMsP50": 0.084699999999998,
+   "memoryBytesMax": 23232,
+   "rows": [
+    {
+     "strategy": "greedy",
+     "gapMeanPct": 1.4125681113502178,
+     "gapP95Pct": 9.082412910965694,
+     "msP50": 0.004399999999918691,
+     "msP95": 0.028999999999996362,
+     "provenPct": 0,
+     "tripsMean": 1.8666666666666667,
+     "lateMean": 0.03333333333333333,
+     "avgDeliveryMin": 5.6105058948118325,
+     "routeCostMean": 16.774162359913323
+    },
+    {
+     "strategy": "exact",
+     "gapMeanPct": 1.656518356374486e-7,
+     "gapP95Pct": 0.000002259999824910154,
+     "msP50": 0.015199999999936153,
+     "msP95": 0.04539999999997235,
+     "provenPct": 100,
+     "tripsMean": 1.9333333333333333,
+     "lateMean": 0,
+     "avgDeliveryMin": 5.500007187647827,
+     "routeCostMean": 16.21083207013149
+    },
+    {
+     "strategy": "kiranaq",
+     "gapMeanPct": 0,
+     "gapP95Pct": 0,
+     "msP50": 5.8951999999999884,
+     "msP95": 16.67519999999996,
+     "provenPct": 100,
+     "tripsMean": 1.9333333333333333,
+     "lateMean": 0,
+     "avgDeliveryMin": 5.56529657097945,
+     "routeCostMean": 16.21083207013149
+    }
+   ],
+   "rush": [
+    {
+     "mode": "kiranaq",
+     "onTimePct": 98.33333333333333,
+     "tripsPer100": 50,
+     "meanMin": 5.557878806982156,
+     "unfillablePct": 1.6666666666666667
+    },
+    {
+     "mode": "greedy",
+     "onTimePct": 97.5,
+     "tripsPer100": 49.152542372881356,
+     "meanMin": 5.622561527464932,
+     "unfillablePct": 1.6666666666666667
+    },
+    {
+     "mode": "one_by_one",
+     "onTimePct": 85.83333333333333,
+     "tripsPer100": 100,
+     "meanMin": 6.3766985341733475,
+     "unfillablePct": 1.6666666666666667
+    }
+   ]
+  },
+  {
+   "orders": 15,
+   "riders": 5,
+   "shops": 6,
+   "lanes": 30,
+   "firstSeed": 1000,
+   "scarce": false,
+   "variablesMedian": 675,
+   "tripGenMsP50": 13.635600000001432,
+   "memoryBytesMax": 1309952,
+   "rows": [
+    {
+     "strategy": "greedy",
+     "gapMeanPct": 12.619922843686943,
+     "gapP95Pct": 24.93657208539785,
+     "msP50": 0.06630000000222935,
+     "msP95": 0.10089999999763677,
+     "provenPct": 0,
+     "tripsMean": 5,
+     "lateMean": 0,
+     "avgDeliveryMin": 5.087191539691371,
+     "routeCostMean": 41.13222721551271
+    },
+    {
+     "strategy": "exact",
+     "gapMeanPct": 0,
+     "gapP95Pct": 0,
+     "msP50": 33.80709999999999,
+     "msP95": 160.36469999999827,
+     "provenPct": 100,
+     "tripsMean": 4.933333333333334,
+     "lateMean": 0.03333333333333333,
+     "avgDeliveryMin": 5.595683128290694,
+     "routeCostMean": 45.838555567732584
+    },
+    {
+     "strategy": "kiranaq",
+     "gapMeanPct": 0,
+     "gapP95Pct": 0,
+     "msP50": 422.6739000000016,
+     "msP95": 999.5314000000001,
+     "provenPct": 100,
+     "tripsMean": 4.933333333333334,
+     "lateMean": 0.03333333333333333,
+     "avgDeliveryMin": 5.60486266110408,
+     "routeCostMean": 45.838555567732584
+    }
+   ],
+   "rush": [
+    {
+     "mode": "kiranaq",
+     "onTimePct": 92.66666666666667,
+     "tripsPer100": 36.57957244655582,
+     "meanMin": 5.6722024947751875,
+     "unfillablePct": 6.444444444444445
+    },
+    {
+     "mode": "greedy",
+     "onTimePct": 84,
+     "tripsPer100": 44.180522565320665,
+     "meanMin": 5.92163830486345,
+     "unfillablePct": 6.444444444444445
+    },
+    {
+     "mode": "one_by_one",
+     "onTimePct": 59.55555555555556,
+     "tripsPer100": 100,
+     "meanMin": 8.203357059430651,
+     "unfillablePct": 6.888888888888889
+    }
+   ]
+  },
+  {
+   "orders": 30,
+   "riders": 8,
+   "shops": 6,
+   "lanes": 30,
+   "firstSeed": 1000,
+   "scarce": false,
+   "variablesMedian": 1200,
+   "tripGenMsP50": 163.37849999999162,
+   "memoryBytesMax": 931328,
+   "rows": [
+    {
+     "strategy": "greedy",
+     "gapMeanPct": 19.91034086054281,
+     "gapP95Pct": 30.934137280755394,
+     "msP50": 0.1275000000023283,
+     "msP95": 0.21980000000621658,
+     "provenPct": 0,
+     "tripsMean": 8,
+     "lateMean": 0,
+     "avgDeliveryMin": 4.442527440077972,
+     "routeCostMean": 57.918777531717815
+    },
+    {
+     "strategy": "exact",
+     "gapMeanPct": 6.347868086741846,
+     "gapP95Pct": 18.52481081363998,
+     "msP50": 1000.3435999999929,
+     "msP95": 1000.7412999999942,
+     "provenPct": 0,
+     "tripsMean": 8,
+     "lateMean": 0,
+     "avgDeliveryMin": 4.795375180766114,
+     "routeCostMean": 63.775903534954494
+    },
+    {
+     "strategy": "kiranaq",
+     "gapMeanPct": 0.06430273348280681,
+     "gapP95Pct": 0.3966103392333216,
+     "msP50": 453.92580000000453,
+     "msP95": 985.2905000000028,
+     "provenPct": 0,
+     "tripsMean": 8,
+     "lateMean": 0,
+     "avgDeliveryMin": 5.14397669492679,
+     "routeCostMean": 68.51636958818497
+    }
+   ],
+   "rush": [
+    {
+     "mode": "kiranaq",
+     "onTimePct": 75.88888888888889,
+     "tripsPer100": 42.091503267973856,
+     "meanMin": 5.97891437178181,
+     "unfillablePct": 15
+    },
+    {
+     "mode": "greedy",
+     "onTimePct": 69.22222222222223,
+     "tripsPer100": 45.39473684210526,
+     "meanMin": 6.360935168093067,
+     "unfillablePct": 15.555555555555555
+    },
+    {
+     "mode": "one_by_one",
+     "onTimePct": 46.888888888888886,
+     "tripsPer100": 100,
+     "meanMin": 9.238799745704307,
+     "unfillablePct": 16
+    }
+   ]
+  },
+  {
+   "orders": 15,
+   "riders": 5,
+   "shops": 6,
+   "lanes": 30,
+   "firstSeed": 1000,
+   "scarce": true,
+   "variablesMedian": 675,
+   "tripGenMsP50": 13.693200000008801,
+   "memoryBytesMax": 1309952,
+   "rows": [
+    {
+     "strategy": "greedy",
+     "gapMeanPct": 9.44902649267193,
+     "gapP95Pct": 18.16388458164686,
+     "msP50": 0.07529999999678694,
+     "msP95": 0.1272000000171829,
+     "provenPct": 0,
+     "tripsMean": 4.666666666666667,
+     "lateMean": 0.03333333333333333,
+     "avgDeliveryMin": 5.2390909607134315,
+     "routeCostMean": 37.957177153901924
+    },
+    {
+     "strategy": "exact",
+     "gapMeanPct": 0,
+     "gapP95Pct": 0,
+     "msP50": 106.64789999998175,
+     "msP95": 248.51480000000447,
+     "provenPct": 100,
+     "tripsMean": 4.4,
+     "lateMean": 0.03333333333333333,
+     "avgDeliveryMin": 5.643489367942355,
+     "routeCostMean": 40.291978473698684
+    },
+    {
+     "strategy": "kiranaq",
+     "gapMeanPct": 0,
+     "gapP95Pct": 0,
+     "msP50": 1440.7490000000107,
+     "msP95": 2270.2189999999828,
+     "provenPct": 100,
+     "tripsMean": 4.4,
+     "lateMean": 0.03333333333333333,
+     "avgDeliveryMin": 5.643489367942355,
+     "routeCostMean": 40.291978473698684
+    }
+   ],
+   "rush": [
+    {
+     "mode": "kiranaq",
+     "onTimePct": 76.66666666666667,
+     "tripsPer100": 39.25501432664756,
+     "meanMin": 5.6930347410292805,
+     "unfillablePct": 22.444444444444443
+    },
+    {
+     "mode": "greedy",
+     "onTimePct": 73.55555555555556,
+     "tripsPer100": 47.953216374269005,
+     "meanMin": 5.572032254250502,
+     "unfillablePct": 24
+    },
+    {
+     "mode": "one_by_one",
+     "onTimePct": 59.333333333333336,
+     "tripsPer100": 100,
+     "meanMin": 6.876961673089125,
+     "unfillablePct": 25.11111111111111
+    }
+   ]
+  }
+ ]
+}

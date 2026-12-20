@@ -1,0 +1,20 @@
+"use client";
+import { useState } from "react";
+import type { LatLng } from "@kiranaq/shared";
+import { useAct, useSession } from "@/lib/client";
+import type { Shop } from "@/lib/types";
+import { PlaceField } from "./street-map";
+import { Button, Field, Input, Select, Switch } from "./ui";
+const KINDS = [["general", "General store"], ["provisions", "Provisions"], ["produce", "Fruit and vegetables"], ["bakery", "Bakery"], ["dairy", "Dairy"], ["pharmacy", "Pharmacy"], ["other", "Something else"]], DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+export function ShopForm({ shop, onDone }: { shop?: Shop; onDone: () => void }) {
+  const { me } = useSession(), [f, setF] = useState({ name: shop?.name ?? "", kind: shop?.kind ?? "general", ownerName: shop?.ownerName ?? me.user.name, phone: shop?.phone ?? me.user.phone ?? "", upiId: shop?.upiId ?? "", address: shop?.address ?? "" }), [place, setPlace] = useState<LatLng | null>(shop ? { lat: shop.lat, lng: shop.lng } : null), make = useAct("shops.create", { done: "Your shop is registered", then: onDone }), save = useAct("shops.update", { done: "Saved", then: onDone }), set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
+  return <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (!place) return; const body = { ...f, phone: f.phone || undefined, upiId: f.upiId || undefined, ...place }; if (shop) save.mutate({ id: shop.id, body }); else make.mutate({ body }); }}>
+    <div className="grid gap-4 sm:grid-cols-2"><Field label="Shop name"><Input required minLength={2} maxLength={80} value={f.name} onChange={set("name")} /></Field><Field label="What you sell"><Select value={f.kind} onChange={set("kind")}>{KINDS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select></Field><Field label="Owner's name"><Input required minLength={2} maxLength={80} value={f.ownerName} onChange={set("ownerName")} /></Field><Field label="Phone (optional)"><Input type="tel" maxLength={20} value={f.phone} onChange={set("phone")} /></Field></div>
+    <Field label="UPI ID (optional)" hint="Customers and neighbours pay you here directly. You can add it later."><Input maxLength={100} pattern="[\w.\-]{2,}@[a-zA-Z][\w.\-]{1,}" title="For example name@bank" placeholder="name@bank" value={f.upiId} onChange={set("upiId")} /></Field>
+    <Field label="Address"><Input required minLength={3} maxLength={300} value={f.address} onChange={set("address")} /></Field><PlaceField label="Where is the shop?" value={place} onChange={setPlace} />
+    <Button type="submit" busy={make.isPending || save.isPending} disabled={!place}>{shop ? "Save changes" : "Register my shop"}</Button></form>;
+}
+export function HoursForm({ shop }: { shop: Shop }) {
+  const [h, set] = useState(() => DAYS.map((_, day) => shop.hours.find((x) => x.day === day) ?? { day, opens: "07:00", closes: "22:00", closed: false })), save = useAct("shops.update", { done: "Opening hours saved" }), edit = (day: number, v: Partial<(typeof h)[number]>) => set(h.map((x) => (x.day === day ? { ...x, ...v } : x)));
+  return <form onSubmit={(e) => { e.preventDefault(); save.mutate({ id: shop.id, body: { hours: h } }); }}><ul className="mb-4 divide-y divide-line">{h.map((x) => <li key={x.day} className="flex flex-wrap items-center gap-3 py-2"><span className="w-24 text-sm font-medium">{DAYS[x.day]}</span><Switch label={`Open on ${DAYS[x.day]}`} checked={!x.closed} onCheckedChange={(v) => edit(x.day, { closed: !v })} />{x.closed ? <span className="text-sm text-muted">Closed</span> : <span className="flex items-center gap-2"><Input type="time" required aria-label={`${DAYS[x.day]} opens`} className="w-32" value={x.opens} onChange={(e) => edit(x.day, { opens: e.target.value })} /><span className="text-muted">to</span><Input type="time" required aria-label={`${DAYS[x.day]} closes`} className="w-32" value={x.closes} onChange={(e) => edit(x.day, { closes: e.target.value })} /></span>}</li>)}</ul><Button type="submit" variant="outline" busy={save.isPending}>Save hours</Button></form>;
+}

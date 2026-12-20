@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KiranaQ: Idea and Solution Dossier</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 17mm 15mm;
+    @bottom-left { content: "KiranaQ  ·  idea and solution dossier  ·  iQOO Builders Cup, India Edition"; font-family: "Segoe UI", sans-serif; font-size: 7.5pt; color: #8a867c; }
+    @bottom-right { content: counter(page); font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 8.5pt; color: #141414; }
+  }
+  @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  :root { --ink:#151515; --y:#F2B705; --y2:#fbf5e1; --g:#6d6a62; --line:#e4e0d6; --soft:#f6f4ef; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 9.4pt; line-height: 1.5; color: var(--ink); }
+
+  /* Cover */
+  .cover { page: cover; width: 210mm; height: 297mm; background: #121212; color: #f2f0ea; padding: 24mm 20mm 18mm; position: relative; overflow: hidden; }
+  .cover .kicker { font-family: Bahnschrift, sans-serif; letter-spacing: .22em; font-size: 8.5pt; color: var(--y); text-transform: uppercase; }
+  .cover h1 { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 68pt; line-height: .92; margin: 14mm 0 6mm; letter-spacing: -.01em; }
+  .cover h1 span { color: var(--y); }
+  .cover .tag { font-family: Bahnschrift, sans-serif; font-size: 21pt; line-height: 1.2; color: #f2f0ea; max-width: 150mm; }
+  .cover .sub { font-size: 11pt; color: #b9b5aa; max-width: 150mm; margin-top: 7mm; line-height: 1.55; }
+  .cover .grid { position: absolute; right: 20mm; top: 40mm; display: grid; grid-template-columns: repeat(10, 4.2mm); gap: 1.1mm; }
+  .cover .grid i { display: block; width: 4.2mm; height: 4.2mm; background: #2c2c2c; }
+  .cover .grid i.on { background: var(--y); }
+  .cover .meta { position: absolute; left: 20mm; right: 20mm; bottom: 18mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 1px solid #333; padding-top: 6mm; }
+  .cover .meta b { display: block; font-family: Bahnschrift, sans-serif; font-size: 8pt; letter-spacing: .18em; color: var(--y); text-transform: uppercase; margin-bottom: 1.5mm; font-weight: 600; }
+  .cover .meta div { font-size: 9.5pt; color: #d6d2c8; line-height: 1.45; }
+  .cover .bigline { margin-top: 12mm; display: flex; gap: 8mm; }
+  .cover .bigline > div { border: 1px solid #333; padding: 4mm 5mm; flex: 1; }
+  .cover .bigline .n { font-family: Bahnschrift, sans-serif; font-size: 24pt; color: var(--y); line-height: 1; }
+  .cover .bigline .l { font-size: 8.5pt; color: #b9b5aa; margin-top: 2mm; }
+
+  /* Sections */
+  .section { break-before: auto; margin-top: 10mm; }
+  .section.newpage { break-before: page; margin-top: 0; }
+  .eyebrow, h1 { break-after: avoid; }
+  .eyebrow { font-family: Bahnschrift, sans-serif; letter-spacing: .2em; font-size: 7.8pt; color: var(--g); text-transform: uppercase; margin: 0 0 1mm; }
+  .eyebrow::before { content: ""; display: inline-block; width: 2.2mm; height: 2.2mm; background: var(--y); margin-right: 2mm; vertical-align: 0.2mm; }
+  h1 { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 24pt; line-height: 1.02; margin: 0 0 4mm; text-transform: uppercase; letter-spacing: -.005em; }
+  h2 { font-family: Bahnschrift, sans-serif; font-weight: 600; font-size: 13pt; margin: 6mm 0 2mm; break-after: avoid; }
+  h3 { font-family: Bahnschrift, sans-serif; font-weight: 600; font-size: 10.5pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.4mm; }
+  .lede { font-size: 11pt; line-height: 1.5; color: #2b2a27; margin-bottom: 4mm; }
+  ul, ol { margin: 0 0 2.6mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  .muted { color: var(--g); }
+  .small { font-size: 8.3pt; }
+  b, strong { font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.4; margin: 1.5mm 0 4mm; }
+  th { text-align: left; background: var(--ink); color: #fff; font-family: Bahnschrift, sans-serif; font-weight: 600; letter-spacing: .02em; padding: 1.6mm 2.2mm; font-size: 8.3pt; vertical-align: bottom; }
+  td { padding: 1.6mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tbody tr:nth-child(even) td { background: #faf9f6; }
+  .pts { font-family: Bahnschrift, sans-serif; font-weight: 700; background: var(--y); color: #111; border-radius: 9px; padding: 0 2mm; font-size: 8pt; white-space: nowrap; }
+  .pts.g { background: #cfccc3; }
+
+  .callout { border-left: 1.2mm solid var(--y); background: var(--y2); padding: 3mm 4mm; margin: 2mm 0 4mm; break-inside: avoid; }
+  .callout.dark { background: #161616; color: #eeebe3; border-left-color: var(--y); }
+  .callout.dark b { color: var(--y); }
+  .callout h3 { margin-top: 0; }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 2mm 0 4mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin: 2mm 0 4mm; }
+  .card { border: 1px solid var(--line); background: #fff; padding: 3mm 3.5mm; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .card .k { font-family: Bahnschrift, sans-serif; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--g); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+  .kpi { background: #161616; color: #eeebe3; padding: 3mm 3.5mm; break-inside: avoid; }
+  .kpi .n { font-family: Bahnschrift, sans-serif; font-size: 18pt; color: var(--y); line-height: 1.05; }
+  .kpi .l { font-size: 7.9pt; color: #bdb9ae; margin-top: 1mm; line-height: 1.35; }
+
+  .tagp { display: inline-block; font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 7.4pt; padding: .2mm 1.6mm; border-radius: 2px; letter-spacing: .05em; vertical-align: 0.3mm; }
+  .p0 { background: var(--y); color: #111; }
+  .p1 { background: #d6d3ca; color: #111; }
+  .p2 { background: #fff; color: #111; border: 1px solid #999; }
+
+  pre { font-family: Consolas, monospace; font-size: 7.9pt; line-height: 1.42; background: #161616; color: #eeebe3; padding: 3mm 4mm; margin: 1.5mm 0 4mm; white-space: pre-wrap; break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 8.4pt; background: #efece4; padding: 0 1mm; }
+  pre .c { color: #9a968b; }
+  pre .y { color: var(--y); }
+
+  .figure { margin: 2mm 0 4mm; break-inside: avoid; }
+  .figure .cap { font-size: 7.9pt; color: var(--g); margin-top: 1.2mm; }
+
+  .tl { margin: 2mm 0 4mm; break-inside: avoid; }
+  .tl .row { display: grid; grid-template-columns: 40mm 1fr 22mm; align-items: center; gap: 2mm; margin-bottom: 1.2mm; font-size: 8.3pt; }
+  .tl .bar { height: 4.2mm; background: #ece9e1; position: relative; }
+  .tl .bar span { position: absolute; top: 0; bottom: 0; background: var(--y); }
+  .tl .bar span.g { background: #3a3a3a; }
+  .tl .t { text-align: right; font-family: Consolas, monospace; font-size: 8pt; color: var(--g); }
+
+  .toc { columns: 2; column-gap: 8mm; font-size: 9.4pt; margin-top: 3mm; }
+  .toc div { break-inside: avoid; padding: 1.2mm 0; border-bottom: 1px solid var(--line); display: flex; gap: 3mm; }
+  .toc .n { font-family: Bahnschrift, sans-serif; font-weight: 700; color: var(--y); width: 6mm; background: #151515; text-align: center; }
+
+  .nobreak { break-inside: avoid; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="kicker">iQOO Builders Cup · India Edition · Track: FinTech and Commerce</div>
+  <div class="grid">
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <h1>KIRANA<span>Q</span></h1>
+  <div class="tag">Four kiranas. One phone.<br>A 10-minute store.</div>
+  <div class="sub">KiranaQ turns a lane of neighbouring kiranas into one virtual store. One phone at a shop counter understands a voice order in Hindi, Kannada or English. It finds which shop has each item, plans which rider picks up from which shops and in what order, proves the delivery and settles the shops against each other at night. The work runs on the phones themselves, and the shops keep working when the internet drops.</div>
+  <div class="bigline">
+    <div><div class="n">&lt; 5 s</div><div class="l">from a voice note to a rider's route (target, on device)</div></div>
+    <div><div class="n">10 min</div><div class="l">promise for every order, including baskets no single shop can fill</div></div>
+    <div><div class="n">1 UPI</div><div class="l">transfer per shop pair per night, instead of dozens</div></div>
+  </div>
+  <div class="meta">
+    <div><b>What this is</b>The full explanation of the idea and the solution, and the plan for each round of the Cup.</div>
+    <div><b>Built for</b>The scoring at every stage: Idea, Prototype and the Final on the iQOO 16.</div>
+    <div><b>Prepared</b>Updated 20 Dec 2026. Round 2 closes today; the Final is 26 and 27 Dec in Bengaluru.</div>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section newpage">
+  <div class="eyebrow">Start here</div>
+  <h1>The idea on one page</h1>
+
+  <p class="lede">Quick commerce promises groceries in 10 minutes from a dark store. The kirana down the lane has the goods and the customer's trust, but alone it can't fill a whole basket or plan its delivery runs. <b>KiranaQ coordinates a lane of kiranas so that together they work as one 10-minute store, run from a single phone.</b></p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="k">The problem</div>
+      <p>A customer sends: <i>"do packet Amul Taaza, ek Maggi, aadha kilo tamatar"</i>. Milk is at Lakshmi's, Maggi at Sharma's, tomatoes at Ganesh's. Each shop can fill only part of the order, so the shopkeeper says no or sends two delivery boys and takes 15 minutes. That customer then installs a quick-commerce app. Kiranas still hold about 91% of India's grocery market (Redseer, 2025), but they lose this kind of order every evening.</p>
+    </div>
+    <div class="card">
+      <div class="k">The insight</div>
+      <p>The lane already has the whole basket within 150 metres. <b>It doesn't need more stock. It needs coordination.</b> Coordinating 4 to 6 shops and 2 to 5 riders is a small enough computing job for one flagship phone, with no server, no cloud bill and no sales data leaving any shop.</p>
+    </div>
+  </div>
+
+  <h2>What KiranaQ does, in five verbs</h2>
+  <table>
+    <thead><tr><th style="width:15%">Step</th><th style="width:47%">What happens</th><th>How the phone does it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Understand</b></td><td>A voice note or text in Hinglish, Kannada or English becomes a structured order that matches the lane's catalogue.</td><td>On-device speech recognition, a small on-device LLM, on-device embeddings</td></tr>
+      <tr><td><b>Find</b></td><td>The phone asks the other shops who has each item. Each shop answers only for itself and holds the stock for 3 minutes. No shop shares its sales.</td><td>Phone-to-phone mesh over Bluetooth and Wi-Fi Direct, with signed messages</td></tr>
+      <tr><td><b>Plan</b></td><td>It picks which rider takes which orders, from which shops, and in what order, so orders arrive within 10 minutes using few trips.</td><td>A quantum-inspired optimiser (QUBO + Simulated Bifurcation), certified by exact search on normal loads</td></tr>
+      <tr><td><b>Prove</b></td><td>The rider captures a delivery proof that can't be faked or edited, and disputes close in seconds.</td><td>Camera burst, GPS, gyroscope, and a signing key held in the phone's secure hardware with key attestation</td></tr>
+      <tr><td><b>Settle</b></td><td>Cross-shop transfers become signed IOUs. Each night they net out to one UPI transfer per shop pair.</td><td>Hash-chained ledger co-signed by both shops, encrypted on the phone, settled through UPI intent links</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout dark">
+    <h3 style="color:#F2B705">What changed from the first draft, and why</h3>
+    <ul class="small">
+      <li><b>Lead with the shopkeeper outcome, not "quantum".</b> The optimiser is <i>quantum-inspired</i>, built and benchmarked (Section 5.3).</li>
+      <li><b>One loop that fully works</b> (voice, plan, pick and ride, proof, settle). Everything else is P1 or P2.</li>
+      <li><b>Realistic latency.</b> Text takes a fast path under 0.3 s and voice aims for under 5 s. We claim only measured numbers.</li>
+      <li><b>Intake that follows the rules.</b> No personal accounts on the iQOO 16, so orders arrive by companion app or share sheet.</li>
+      <li><b>Barcode-first onboarding</b> replaces an untrained shelf model.</li>
+      <li><b>Solver backend chosen by size</b> (CPU or GPU) to save battery and heat, which HackTracker records.</li>
+      <li><b>A business model with numbers</b> (20 points in Round 2, 15 at the Final) and <b>Kannada support</b> for a Bengaluru lane.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="section newpage">
+  <div class="eyebrow">Contents</div>
+  <h1>What's inside</h1>
+  <div class="toc">
+    <div><span class="n">1</span>What the Cup measures, round by round</div>
+    <div><span class="n">2</span>An honest review of the first draft</div>
+    <div><span class="n">3</span>The refined idea: problem, users, insight</div>
+    <div><span class="n">4</span>One evening on one lane, step by step</div>
+    <div><span class="n">5</span>How it works: architecture and the seven modules</div>
+    <div><span class="n">6</span>Using the iQOO 16 well (and HackTracker)</div>
+    <div><span class="n">7</span>Business viability</div>
+    <div><span class="n">8</span>Score map: every rubric line, with our evidence</div>
+    <div><span class="n">9</span>Build plan: Round 2 and the 30-hour Final</div>
+    <div><span class="n">10</span>Demo, video, pitch and Q&amp;A</div>
+    <div><span class="n">A</span>Appendix: tech stack, maths, schemas, sources</div>
+  </div>
+
+  <h2 style="margin-top:8mm">Why this can reach the top 15</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="n">60 / 100</div><div class="l">Final points that depend on what the build does on the iQOO 16. KiranaQ is phone-native from end to end.</div></div>
+    <div class="kpi"><div class="n">11+</div><div class="l">phone capabilities in real use: mic, GPU, NPU, camera, gyro, GPS, BT, Wi-Fi Direct, secure hardware, TTS, display</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">servers needed to run a lane. Cloud is optional, used only for order intake and backup.</div></div>
+    <div class="kpi"><div class="n">3</div><div class="l">numbers we prove on camera: voice-to-route time, on-time rate at peak, trips saved</div></div>
+  </div>
+
+  <h2>How to read this</h2>
+  <ul>
+    <li><b>The whole team</b> should read pages 2 and 3, Section 8 (score map) and Section 9 (build plan).</li>
+    <li><b>Whoever builds the AI</b> should read Sections 5.1 and 5.7. <b>Whoever builds the solver and performance</b> should read Sections 5.3 and 6. <b>Whoever builds the mesh, proof and ledger</b> should read Sections 5.2, 5.5 and 5.6.</li>
+    <li><b>Whoever presents</b> should read Sections 7 and 10.</li>
+  </ul>
+  <p>Throughout, <span class="tagp p0">P0</span> means it must work for Round 2, <span class="tagp p1">P1</span> means it ships by the Final, and <span class="tagp p2">P2</span> is a stretch goal, shown only if it is solid.</p>
+
+  <div class="callout">
+    <p><b>A note on numbers.</b> Figures marked <i>target</i> are goals we commit to measuring on the device. Figures marked <i>illustrative</i> come from a worked scenario. Market figures are cited at the end of this dossier, and industry-body claims are labelled as claims. Evaluators reward teams that know the difference, so do not present a target as a result.</p>
+  </div>
+
+  <h2>Where things stand today (20 Dec)</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Dates</th><th>Status and what it means for us</th></tr></thead>
+    <tbody>
+      <tr><td>Round 1: Idea</td><td>9 to 15 Dec</td><td>Closed. 100 teams were shortlisted on 16 Dec. This dossier still maps the idea to the Round 1 rubric, because the same story drives the Round 2 video and the Final pitch.</td></tr>
+      <tr><td><b>Round 2: Prototype</b></td><td>16 to 20 Dec</td><td><b>Closes today.</b> Submit the repo, demo video and deck on the Reskilll platform before the deadline. Check the exact cut-off time in the portal.</td></tr>
+      <tr><td>Evaluation</td><td>21 and 22 Dec</td><td>A mentor panel scores the prototype. Top 15 are announced on 22 Dec.</td></tr>
+      <tr><td>RSVP</td><td>22 and 23 Dec</td><td>Confirm attendance with photo ID, or the next team on the list takes the place.</td></tr>
+      <tr><td>The Final</td><td>26 and 27 Dec, Bengaluru</td><td>A 30-hour build on the iQOO 16, which is handed over at check-in. Two mentor evaluation rounds, a live pitch, and HackTracker running throughout.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 1. THE CUP ============ -->
+<section class="section newpage">
+  <div class="eyebrow">Section 1</div>
+  <h1>What the Cup measures</h1>
+  <p class="lede">About 1,000 teams enter, 100 reach Round 2 and 15 reach the Final. The weighting moves from the <b>idea</b>, to the <b>engineering</b>, to <b>what the build does on the phone</b>. Round 2 is the real gate, where 85% of the shortlist is cut, and it gives the most weight to technical merit.</p>
+
+  <table>
+    <thead><tr><th style="width:33%">Round 1: The Idea</th><th style="width:33%">Round 2: The Prototype</th><th>The Final (iQOO 16)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Innovation <span class="pts">25</span><br>Mobile relevance <span class="pts">25</span><br>Feasibility <span class="pts">25</span><br>Real-world impact <span class="pts">25</span></td>
+        <td>Technical merit and feasibility <span class="pts">35</span><br>Innovation <span class="pts">20</span><br>Business viability <span class="pts">20</span><br>Phone readiness <span class="pts">15</span><br>Presentation, on the team video <span class="pts">10</span></td>
+        <td>Working solution on the iQOO 16 <span class="pts">30</span><br>Use of AI and the phone <span class="pts">20</span><br>HackTracker performance and integrity <span class="pts">10</span><br>Innovation and track fit <span class="pts g">15</span><br>Business viability <span class="pts g">15</span><br>Pitch <span class="pts g">10</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What evaluators are really scoring</h2>
+  <div class="grid2">
+    <div class="card"><div class="k">Pattern 1</div><h3>Working depth beats breadth</h3><p>Feasibility and technical merit together make up 25 points in Round 1, 35 in Round 2 and 30 at the Final (as "working solution"). A single loop that runs every time scores better than eight modules that are each half built. Ties also go to the higher technical score.</p></div>
+    <div class="card"><div class="k">Pattern 2</div><h3>The phone has to be essential</h3><p>Mobile relevance (25), phone readiness (15), use of AI and the phone (20) and HackTracker (10) all ask the same question: <i>would this be worse without the phone?</i> KiranaQ's answer is that the phone <b>is</b> the server, the radio network, the notary and the ledger.</p></div>
+    <div class="card"><div class="k">Pattern 3</div><h3>HackTracker watches how well the build behaves</h3><p>It records battery, heat, memory, CPU and GPU load, frame rate, the phone features used, and the steps the AI agent takes, from handover until the build freeze. Teams can't see the data live. Efficient, honest use of the hardware scores well. Running the GPU flat out to look impressive does not.</p></div>
+    <div class="card"><div class="k">Pattern 4</div><h3>Business counts in the last two rounds</h3><p>Business viability is worth 20 points in Round 2 and 15 at the Final. Evaluators want to know who pays, how much, why they would, and how the product reaches 1,000 shops. Name real competitors and give unit economics.</p></div>
+  </div>
+
+  <h2>Rules that shape our design</h2>
+  <table>
+    <thead><tr><th style="width:38%">Rule (from the Cup Terms and FAQ)</th><th>What we do about it</th></tr></thead>
+    <tbody>
+      <tr><td>Every solution must be "a mobile experience built for and presented on the iQOO 16, with the phone central." AI may run on the phone, in the cloud, or both.</td><td>Every core step runs on the device. Cloud is optional: used for order intake and backup only.</td></tr>
+      <tr><td>Do not enter personal data or sign in to personal accounts on the iQOO 16.</td><td>Don't log WhatsApp into the hub phone. Orders reach it from a <b>companion customer app</b> on a team member's own phone, or through the share sheet. All demo data is synthetic.</td></tr>
+      <tr><td>Work must be original and built during the Cup. Open-source code and models are allowed with attribution. Carrying in a completed product is not allowed.</td><td>Start the repo fresh now and commit every hour. Keep a <code>THIRD_PARTY.md</code> listing every model and library with its licence.</td></tr>
+      <tr><td>Repositories are checked against the HackTracker record at the freeze. Tampering means disqualification.</td><td>Keep a structured log of every agent tool call, so the repo, the on-screen trace and HackTracker all tell the same story.</td></tr>
+      <tr><td>Don't use iQOO or vivo logos or device images without permission.</td><td>The deck and video say "iQOO 16" in text only. Film screens, not the branded phone body.</td></tr>
+      <tr><td>The device is on loan: no rooting, no opening it up. Return it at the end.</td><td>Use standard Android APIs only: Nearby Connections, Keystore, Camera2, Vulkan and LiteRT.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>The iQOO 16, from public reports of the China launch.</b> It has a Snapdragon 8 Elite Extreme Gen 6 (2 nm), iQOO's Q4 gaming chip, an 8,400 mAh battery, a 6.85-inch 2K LTPO display at up to 165 Hz, and three 50 MP cameras. The Cup site publishes no specs and the India unit may differ. <b>Check the specs at handover</b> and tune for them: GPU and NPU backends for AI, a Vulkan solver, and a UI that keeps up with the display's refresh rate.
+  </div>
+</section>
+
+<!-- ============ 2. REVIEW ============ -->
+<section class="section">
+  <div class="eyebrow">Section 2</div>
+  <h1>Honest review of the first draft</h1>
+  <p class="lede">The draft is strong. It has a vivid real-world scene, a genuinely hard optimisation core, real phone hardware in use, and an honesty slide most teams won't have. The risks lie in scope, unsupported claims and a few rule conflicts. Each one is fixable.</p>
+
+  <h2>Keep these strengths</h2>
+  <ul>
+    <li><b>A story judges can picture:</b> one lane, four named shops, three orders in 60 seconds. Keep this as the spine of the video and the pitch.</li>
+    <li><b>An optimisation problem with real depth</b> (set partitioning with routing), not another chatbot. Very few of the 1,000 teams will have this.</li>
+    <li><b>Private by design:</b> shops share what they have in stock, never their sales. Neighbouring kiranas compete, so this is what makes adoption believable.</li>
+    <li><b>Offline fulfilment</b> over a phone mesh. This is an iQOO-friendly demo moment: switch on airplane mode and the lane keeps going.</li>
+    <li><b>An honesty slide</b> comparing quantum-inspired, greedy and exact solvers. It earns trust from technical evaluators.</li>
+  </ul>
+
+  <h2>Fix these risks</h2>
+  <table>
+    <thead><tr><th style="width:23%">Issue</th><th style="width:37%">Why it costs points</th><th>The fix</th></tr></thead>
+    <tbody>
+      <tr><td><b>"Quantum" leads the story</b></td><td>It can read as a buzzword. An expert will ask why you didn't use an exact solver for a 40-variable problem.</td><td>Lead with the shopkeeper outcome. Present Simulated Bifurcation as a quantum-inspired engine that runs well on the phone's GPU and scales to peak load. Always show it next to greedy and exact.</td></tr>
+      <tr><td><b>Scope: 8 subsystems in 5 days</b></td><td>Feasibility (25 points) and technical merit (35 points) reward depth. Half-finished modules look worse than missing ones.</td><td>Use P0, P1 and P2 tiers (Section 9). Get the single end-to-end loop working first, then add.</td></tr>
+      <tr><td><b>Latency claims</b> ("T+0.6 s" for speech plus LLM)</td><td>A small on-device LLM decodes at tens of tokens per second, and a ~60-token JSON order plus speech recognition takes seconds. A judge with a stopwatch will notice.</td><td>Give text orders a fast path using rules and embeddings (under 0.3 s). Use the LLM only for voice or messy text, aiming for under 5 s end to end. Show the measured timings on screen.</td></tr>
+      <tr><td><b>WhatsApp and ONDC as live channels</b></td><td>The WhatsApp Business API needs Meta approval and a cloud setup. Logging personal WhatsApp into the iQOO 16 breaks the Cup Terms. ONDC seller onboarding takes weeks.</td><td>Build channel adapters instead: the share sheet, a companion customer app (over the mesh or the internet), and a <i>schema-compatible</i> ONDC order adapter, labelled honestly as such.</td></tr>
+      <tr><td><b>Fine-tuned YOLO for shelf scanning</b></td><td>It needs a labelled dataset of Indian packaged goods that we don't have. Accuracy in the demo would be poor.</td><td>Onboard by <b>barcode first</b>: ML Kit on-device barcode reading of the EAN codes already printed on packets, plus voice entry for loose items. Shelf vision moves to P2.</td></tr>
+      <tr><td><b>Detecting a re-filmed screen with gyro parallax</b></td><td>This is research-grade. A false rejection during the demo would hurt.</td><td>P0: a signed, hardware-attested proof bundle. P1: a burst plus gyroscope liveness check. P2: re-filmed-screen detection, labelled experimental.</td></tr>
+      <tr><td><b>The GPU for 40 variables</b></td><td>The overhead of launching GPU work can exceed the work itself, and it costs battery and heat that HackTracker records.</td><td>Run on the CPU first. Move Simulated Bifurcation to the GPU only for the largest rushes, and only if it measures faster and cooler.</td></tr>
+      <tr><td><b>"A few thousand variables in tens of ms"</b></td><td>A dense matrix of 4,000 × 4,000 with 64 replicas over 1,000 steps is about 10<sup>12</sup> operations, which takes seconds, not milliseconds.</td><td>Prune to the best few plans for each order and rider (N ≈ 300 to 800). Use the sparsity of J, since plans interact only when they share an order, a rider or scarce stock.</td></tr>
+      <tr><td><b>No business model</b></td><td>That leaves 20 points in Round 2 and 15 at the Final with no answer.</td><td>Section 7 covers pricing, unit economics, go-to-market, competitors and the moat.</td></tr>
+      <tr><td><b>Hindi only, in Bengaluru</b></td><td>Many Malleshwaram customers order in Kannada, so judges from Bengaluru will notice.</td><td>Support Hindi, Kannada, English and code-mixed speech. Build the test set from all four.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 3. REFINED IDEA ============ -->
+<section class="section">
+  <div class="eyebrow">Section 3</div>
+  <h1>The refined idea</h1>
+
+  <h2>The problem, with evidence</h2>
+  <ul>
+    <li><b>Kiranas still dominate,</b> with roughly 91% of India's grocery market in 2025 (Redseer). They are under pressure in metros, where quick commerce reached about $13 billion in gross sales in FY26 and is growing fast.</li>
+    <li><b>The pressure is real but concentrated.</b> FRAI's white paper warns that 15 to 20 lakh micro-retail outlets could be displaced by 2030–31. AICPDF has <i>claimed</i> about 2 lakh kirana closures in a single year. Both are industry-body figures that haven't been independently verified, so present them as claims.</li>
+    <li><b>The gap is speed and basket completeness, not price or trust.</b> Dark stores win because they hold one complete catalogue in one place and plan their riders. A kirana holds a partial catalogue and plans nothing.</li>
+  </ul>
+
+  <h2>Who it is for</h2>
+  <table>
+    <thead><tr><th style="width:18%">User</th><th style="width:40%">Today</th><th>With KiranaQ</th></tr></thead>
+    <tbody>
+      <tr><td><b>Shopkeeper</b> (the payer)</td><td>Refuses orders with missing items. Their delivery boy makes half-empty trips. Lending stock to neighbours is tracked on paper or in memory.</td><td>Fills baskets they couldn't before. Earns margin on their own items in every pooled order. Gets a clean shop-to-shop ledger.</td></tr>
+      <tr><td><b>Rider</b> (shop helper or pooled rider)</td><td>Gets ad-hoc instructions and makes one trip per order.</td><td>Follows one route with numbered stops and voice prompts, carries fewer empty trips, and gets proof that protects them in disputes.</td></tr>
+      <tr><td><b>Customer</b></td><td>Gets an incomplete order or a 15-minute wait, so they switch to an app.</td><td>Orders the same way as before (voice note, call or text) and gets the whole basket in under 10 minutes with a UPI link.</td></tr>
+      <tr><td><b>The lane</b></td><td>Neighbours compete for the same customers.</td><td>Neighbours cooperate on fulfilment while keeping their sales private, and fairness rules spread the orders.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The solution, in one sentence</h2>
+  <div class="callout dark"><p style="font-size:11pt; line-height:1.45">A lane of 3 to 6 kiranas installs KiranaQ. <b>One phone at a hub counter becomes the lane's dispatch brain.</b> It understands orders in local languages, finds stock across shops without exposing sales, solves the rider-and-route problem in milliseconds, collects proof of delivery that can't be faked, and nets the shops' IOUs into one UPI transfer each night. It needs no server and keeps working offline.</p></div>
+
+  <h2>Design principles (each answers a judging question)</h2>
+  <div class="grid3">
+    <div class="card"><div class="k">Phone-first</div><p>Every core step runs on the device. Cloud is only for order intake and backup. <i>(Mobile relevance, phone readiness)</i></p></div>
+    <div class="card"><div class="k">The LLM proposes, code decides</div><p>The LLM understands and explains. Deterministic code holds stock, solves and moves money, and every tool call is checked against a schema. <i>(Technical merit, integrity)</i></p></div>
+    <div class="card"><div class="k">Private by default</div><p>Shops share availability only. Sales, customers and margins stay on each shop's own phone. <i>(Real-world impact, viability)</i></p></div>
+    <div class="card"><div class="k">Offline-capable</div><p>The mesh keeps fulfilment, proof and the ledger running with no internet. <i>(Feasibility in India)</i></p></div>
+    <div class="card"><div class="k">Fair to every shop</div><p>A small bonus for shops that haven't had an order recently keeps every owner on board. <i>(Adoption)</i></p></div>
+    <div class="card"><div class="k">Honest by construction</div><p>We show measured numbers and baselines on screen, and say "quantum-inspired", not "quantum advantage". <i>(Evaluator trust)</i></p></div>
+  </div>
+
+  <h2>Track fit: FinTech and Commerce</h2>
+  <p>The track asks for "Payments, lending, investing and financial inclusion, built for how India actually transacts." KiranaQ is <b>commerce</b> (orders and fulfilment) built on <b>trust infrastructure</b> (signed proofs and IOUs) and <b>settles through UPI</b>. It digitises the informal shop-to-shop lending that kiranas already do on paper. The track description could almost have been written for it.</p>
+</section>
+
+<!-- ============ 4. ONE EVENING ============ -->
+<section class="section">
+  <div class="eyebrow">Section 4</div>
+  <h1>One evening on one lane</h1>
+  <p class="lede">The scenario is 5th Cross, Malleshwaram, Bengaluru. Four kiranas stand within 150 metres of each other, two riders are shared, and the hub phone sits at Sharma's counter. <span class="muted">(The timings and distances below are illustrative.)</span></p>
+
+  <div class="grid2">
+    <div>
+      <table>
+        <thead><tr><th>Shop</th><th>Stocks</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sharma General</b> (hub)</td><td>Maggi, Surf, Parle-G, Coke. No vegetables or eggs.</td></tr>
+          <tr><td><b>Lakshmi Provisions</b></td><td>Amul milk, butter, eggs, bread</td></tr>
+          <tr><td><b>Ganesh Fruits</b></td><td>Vegetables</td></tr>
+          <tr><td><b>Anand Bakery</b></td><td>Bread, eggs</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Rider</th><th>Status at 7:42 PM</th></tr></thead>
+        <tbody>
+          <tr><td><b>Imran</b></td><td>Idle at Sharma's</td></tr>
+          <tr><td><b>Suresh</b></td><td>Returning from a drop, 2 minutes from Lakshmi's</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 330 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+        <rect x="0" y="0" width="330" height="230" fill="#f6f4ef"/>
+        <rect x="10" y="98" width="310" height="24" fill="#dcd8cd"/>
+        <text x="16" y="114" font-size="8" fill="#6d6a62">5th Cross</text>
+        <!-- shops -->
+        <rect x="40" y="62" width="44" height="30" fill="#151515"/><text x="62" y="75" font-size="7.5" fill="#F2B705" text-anchor="middle" font-weight="700">SHARMA</text><text x="62" y="86" font-size="6.5" fill="#ddd" text-anchor="middle">hub · iQOO 16</text>
+        <rect x="110" y="128" width="44" height="30" fill="#151515"/><text x="132" y="146" font-size="7.5" fill="#fff" text-anchor="middle" font-weight="700">GANESH</text>
+        <rect x="175" y="62" width="44" height="30" fill="#151515"/><text x="197" y="80" font-size="7.5" fill="#fff" text-anchor="middle" font-weight="700">LAKSHMI</text>
+        <rect x="240" y="128" width="44" height="30" fill="#151515"/><text x="262" y="146" font-size="7.5" fill="#fff" text-anchor="middle" font-weight="700">ANAND</text>
+        <!-- customers -->
+        <circle cx="300" cy="30" r="7" fill="#F2B705"/><text x="300" y="33" font-size="7" text-anchor="middle" font-weight="700">A</text><text x="300" y="50" font-size="7" text-anchor="middle" fill="#333">Priya</text>
+        <circle cx="236" cy="18" r="7" fill="#F2B705"/><text x="236" y="21" font-size="7" text-anchor="middle" font-weight="700">C</text><text x="214" y="21" font-size="7" text-anchor="middle" fill="#333">Rahul</text>
+        <circle cx="150" cy="208" r="7" fill="#9b978c"/><text x="150" y="211" font-size="7" text-anchor="middle" font-weight="700" fill="#fff">B</text><text x="172" y="211" font-size="7" fill="#333">Neha</text>
+        <!-- Imran route -->
+        <polyline points="62,95 62,110 132,110 132,125 132,110 197,110 197,95 197,110 300,110 300,38 236,26" fill="none" stroke="#F2B705" stroke-width="2.4" stroke-dasharray="0"/>
+        <!-- Suresh route -->
+        <polyline points="197,95 197,104 160,104 150,200" fill="none" stroke="#151515" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <!-- stop numbers -->
+        <circle cx="62" cy="110" r="6" fill="#151515"/><text x="62" y="113" font-size="7" fill="#F2B705" text-anchor="middle" font-weight="700">1</text>
+        <circle cx="132" cy="118" r="6" fill="#151515"/><text x="132" y="121" font-size="7" fill="#F2B705" text-anchor="middle" font-weight="700">2</text>
+        <circle cx="205" cy="110" r="6" fill="#151515"/><text x="205" y="113" font-size="7" fill="#F2B705" text-anchor="middle" font-weight="700">3</text>
+        <circle cx="300" cy="70" r="6" fill="#151515"/><text x="300" y="73" font-size="7" fill="#F2B705" text-anchor="middle" font-weight="700">4</text>
+        <circle cx="262" cy="30" r="6" fill="#151515"/><text x="262" y="33" font-size="7" fill="#F2B705" text-anchor="middle" font-weight="700">5</text>
+        <line x1="14" y1="216" x2="34" y2="216" stroke="#F2B705" stroke-width="2.4"/><text x="38" y="219" font-size="7" fill="#333">Imran: A + C</text>
+        <line x1="14" y1="226" x2="34" y2="226" stroke="#151515" stroke-width="1.6" stroke-dasharray="4 3"/><text x="38" y="229" font-size="7" fill="#333">Suresh: B</text>
+      </svg>
+      <div class="cap">Figure 1. The lane, with the solver's plan. Map is schematic and not to scale.</div>
+    </div>
+  </div>
+
+  <h2>7:42 PM: three orders arrive within 60 seconds</h2>
+  <table>
+    <thead><tr><th></th><th>Customer</th><th>Channel</th><th>Order</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b></td><td>Priya, 450 m</td><td>Voice note</td><td><i>"Bhaiya do packet Amul Taaza, ek Maggi 4-pack, aur aadha kilo tamatar bhej do"</i> (two packets of Amul Taaza milk, one Maggi 4-pack, half a kilo of tomatoes)</td></tr>
+      <tr><td><b>B</b></td><td>Neha, 400 m</td><td>ONDC-format order</td><td>Bread, 12 eggs, Amul butter 100 g</td></tr>
+      <tr><td><b>C</b></td><td>Rahul, 300 m from Priya</td><td>Text</td><td>1 Surf Excel 1 kg, 2 Parle-G, 1 Coke 750 ml</td></tr>
+    </tbody>
+  </table>
+  <p>No single shop can fill order A. A normal kirana refuses it or sends two delivery boys and takes about 15 minutes.</p>
+
+  <h2>Inside the hub phone (targets, to be measured on the iQOO 16)</h2>
+  <div class="tl">
+    <div class="row"><div>Voice note received</div><div class="bar"><span class="g" style="left:0;width:1%"></span></div><div class="t">T+0.0 s</div></div>
+    <div class="row"><div>Speech to text (streaming)</div><div class="bar"><span style="left:1%;width:22%"></span></div><div class="t">≈ 0.4–1.2 s</div></div>
+    <div class="row"><div>LLM produces order JSON</div><div class="bar"><span style="left:23%;width:34%"></span></div><div class="t">≈ 1.2–3.0 s</div></div>
+    <div class="row"><div>Catalogue match (embeddings)</div><div class="bar"><span style="left:57%;width:3%"></span></div><div class="t">≈ 50 ms</div></div>
+    <div class="row"><div>Stock query and holds over mesh</div><div class="bar"><span class="g" style="left:60%;width:6%"></span></div><div class="t">≈ 100–300 ms</div></div>
+    <div class="row"><div>Plans, QUBO, solve, verify</div><div class="bar"><span style="left:66%;width:2%"></span></div><div class="t">&lt; 10 ms</div></div>
+    <div class="row"><div>Pick lists, route, confirmation</div><div class="bar"><span class="g" style="left:68%;width:4%"></span></div><div class="t">&lt; 5 s total</div></div>
+    <div class="cap small muted">A text order skips speech recognition and, most of the time, the LLM: rules and embeddings parse it in under 0.3 s. The solver re-runs every time an order arrives, and re-plans only riders who haven't left yet.</div>
+  </div>
+
+  <h2>The plan the solver picks</h2>
+  <table>
+    <thead><tr><th>Rider</th><th>Route</th><th>Delivers</th><th class="num">ETA</th></tr></thead>
+    <tbody>
+      <tr><td><b>Imran</b></td><td>Sharma (C + Maggi) → Ganesh (tomatoes) → Lakshmi (Amul) → Priya → Rahul</td><td>A, C</td><td class="num">A 4.8 min · C 7.0 min</td></tr>
+      <tr><td><b>Suresh</b></td><td>Lakshmi (bread, eggs, butter) → Neha</td><td>B</td><td class="num">B 4.1 min</td></tr>
+    </tbody>
+  </table>
+  <p><b>These times come from running the engine</b> on this scene with the distances above. Sending one order per trip needs three trips and Rahul waits 9.5 minutes. The engine uses <b>two trips and reaches Rahul in 7.0</b>. With only three orders the gain is small. In a 15-order rush it decides whether the promise holds: 58.5% on time with one order per trip, against 91.8% (Section 5.3).</p>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Section 4, continued</div>
+  <h1>What each person sees</h1>
+  <div class="grid2">
+    <div class="card"><div class="k">Sharma's phone (hub)</div><p>"Pack for Imran: Surf, 2 Parle-G, Coke, Maggi 4-pack. He leaves in 60 s." Ledger: "You owe Lakshmi ₹56, Ganesh ₹20." A live lane map and the solver panel show the time taken and the trips saved compared with greedy.</p></div>
+    <div class="card"><div class="k">Lakshmi's phone</div><p><i>Ding.</i> "Pack 2× Amul Taaza for Imran (90 s). Pack order B for Suresh (2 min)." One tap marks each one packed, which releases the hold and decreases the stock count.</p></div>
+    <div class="card"><div class="k">Imran's phone (rider)</div><p>Turn-by-turn directions with numbered stops on offline maps. Voice prompts in Hindi or Kannada ("Agla stop: Ganesh Fruits, aadha kilo tamatar", meaning "Next stop: Ganesh Fruits, half a kilo of tomatoes"). At the end, a "Delivered" button opens the proof capture.</p></div>
+    <div class="card"><div class="k">Priya (customer)</div><p>"Order confirmed, arriving 7:47 PM, ₹142" with a UPI link. After delivery she gets a verification link or QR code for the signed proof.</p></div>
+  </div>
+
+  <h2>Munshi, the dispatch agent, explains itself</h2>
+  <p>Ask "Imran ko Ganesh kyun bheja?" ("Why was Imran sent to Ganesh?") and Munshi answers from the solver's own output, not from guesswork: <i>"Imran ko Ganesh ke yahan bheja kyunki Suresh B ke liye Lakshmi ja raha tha, aur A aur C ek hi trip mein ho gaye. Ek trip bacha, teeno order 10 minute ke andar."</i> ("I sent Imran to Ganesh because Suresh was going to Lakshmi for order B, and A and C fit into one trip. That saved a trip, and all three orders arrive within 10 minutes.") Every tool call appears in an on-screen trace, which is the agent behaviour HackTracker records.</p>
+
+  <h2>7:47 PM: proof of delivery ("Asli")</h2>
+  <ol>
+    <li>Imran taps "Delivered" and the camera takes a short burst of frames while the gyroscope is sampled.</li>
+    <li>The phone hashes the photo together with the order ID, time, GPS location, gyroscope trace and rider ID.</li>
+    <li>It signs that bundle with Imran's key, which lives in the phone's secure hardware (Android Keystore, using StrongBox where the phone has it). A key attestation certificate chain proves the key is in genuine secure hardware on a real device.</li>
+    <li><span class="tagp p1">P1</span> A liveness check confirms the frames move the way the gyroscope says the phone moved. <span class="tagp p2">P2</span> A check for photos of a screen looks for parallax mismatch and moiré.</li>
+    <li>If Priya later says she never got the order, anyone can verify the proof: ✓ signed, ✓ genuine device, delivered at 7:47:12, 3 m from her gate. The dispute closes in seconds.</li>
+  </ol>
+
+  <h2>10:00 PM: settlement</h2>
+  <ul>
+    <li>Every cross-shop transfer is a <b>signed IOU</b>, for example <code>Sharma → Lakshmi ₹56 (2× Amul Taaza, order A)</code>. Both shops' hardware keys sign it, and it is chained by hash to the previous entry, so it can't be edited later.</li>
+    <li>It works with no internet: entries sync over the lane mesh whenever the phones are near each other.</li>
+    <li>At night the ledger nets everything out. "Sharma owes Lakshmi ₹184 today" becomes <b>one UPI transfer</b> instead of 23, paid through a UPI intent link to the shop's own account. KiranaQ never holds money.</li>
+    <li>In future, RBI's offline digital rupee could serve as the settlement rail. It belongs on the roadmap slide, not in the demo.</li>
+  </ul>
+
+  <h2>If the internet drops</h2>
+  <table>
+    <thead><tr><th>Keeps working offline (over the mesh)</th><th>Needs the internet</th></tr></thead>
+    <tbody>
+      <tr><td>Walk-in and phone-call orders the shopkeeper speaks into the app · stock queries and holds · solving and dispatch · rider routes on offline maps · proof capture and signing · IOU ledger · Munshi's explanations</td><td>Orders sent over WhatsApp or ONDC (intake only) · UPI settlement · cloud backup · the web page for verifying proofs (verification also works offline by QR code on any lane phone)</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Say this plainly in the pitch: the mesh keeps <b>fulfilment</b> running, not order intake. Evaluators reward that kind of precision.</p>
+</section>
+
+<!-- ============ 5. HOW IT WORKS ============ -->
+<section class="section">
+  <div class="eyebrow">Section 5</div>
+  <h1>How it works</h1>
+  <div class="figure">
+    <svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#151515"/></marker></defs>
+      <rect width="700" height="360" fill="#ffffff"/>
+      <!-- channels -->
+      <text x="10" y="18" font-size="9" font-weight="700" fill="#6d6a62" letter-spacing="1.5">ORDER CHANNELS</text>
+      <g font-size="9">
+        <rect x="10" y="28" width="110" height="34" fill="#f6f4ef" stroke="#d8d4c8"/><text x="18" y="43" font-weight="600">Companion app</text><text x="18" y="55" fill="#6d6a62" font-size="8">voice / text, mesh or net</text>
+        <rect x="10" y="70" width="110" height="34" fill="#f6f4ef" stroke="#d8d4c8"/><text x="18" y="85" font-weight="600">Share sheet</text><text x="18" y="97" fill="#6d6a62" font-size="8">from any messaging app</text>
+        <rect x="10" y="112" width="110" height="34" fill="#f6f4ef" stroke="#d8d4c8"/><text x="18" y="127" font-weight="600">Counter mic</text><text x="18" y="139" fill="#6d6a62" font-size="8">walk-in and phone call</text>
+        <rect x="10" y="154" width="110" height="34" fill="#f6f4ef" stroke="#d8d4c8"/><text x="18" y="169" font-weight="600">ONDC adapter</text><text x="18" y="181" fill="#6d6a62" font-size="8">Beckn-format JSON</text>
+      </g>
+      <!-- hub -->
+      <rect x="140" y="10" width="400" height="290" fill="#151515"/>
+      <text x="152" y="28" font-size="10" font-weight="700" fill="#F2B705" letter-spacing="1.5">HUB PHONE · iQOO 16 · ALL ON DEVICE</text>
+      <rect x="152" y="38" width="376" height="26" fill="#2a2a2a" stroke="#F2B705"/>
+      <text x="160" y="55" font-size="9" fill="#fff"><tspan font-weight="700" fill="#F2B705">Munshi agent</tspan>   orchestrates tools · validates schemas · logs every step · explains</text>
+      <!-- pipeline -->
+      <g font-size="9">
+        <rect x="152" y="76" width="86" height="92" fill="#F2B705"/><text x="160" y="92" font-weight="700">UNDERSTAND</text>
+        <text x="160" y="106" font-size="8">Speech → text</text><text x="160" y="118" font-size="8">LLM → JSON</text><text x="160" y="130" font-size="8">Embeddings →</text><text x="160" y="140" font-size="8">  catalogue</text><text x="160" y="156" font-size="7.5" fill="#333">fast path for text</text>
+        <rect x="248" y="76" width="86" height="92" fill="#F2B705"/><text x="256" y="92" font-weight="700">FIND</text>
+        <text x="256" y="106" font-size="8">Ask lane shops</text><text x="256" y="118" font-size="8">3-min stock holds</text><text x="256" y="130" font-size="8">availability only,</text><text x="256" y="140" font-size="8">never sales</text>
+        <rect x="344" y="76" width="86" height="92" fill="#F2B705"/><text x="352" y="92" font-weight="700">PLAN</text>
+        <text x="352" y="106" font-size="8">Plan generator</text><text x="352" y="118" font-size="8">QUBO → Ising</text><text x="352" y="130" font-size="8">SB on CPU or GPU</text><text x="352" y="140" font-size="8">check vs greedy</text><text x="352" y="150" font-size="8">and exact</text>
+        <rect x="440" y="76" width="86" height="92" fill="#F2B705"/><text x="448" y="92" font-weight="700">DISPATCH</text>
+        <text x="448" y="106" font-size="8">Pick lists</text><text x="448" y="118" font-size="8">Rider routes</text><text x="448" y="130" font-size="8">Customer ETA +</text><text x="448" y="140" font-size="8">UPI link</text>
+      </g>
+      <line x1="238" y1="122" x2="246" y2="122" stroke="#fff" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="334" y1="122" x2="342" y2="122" stroke="#fff" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="430" y1="122" x2="438" y2="122" stroke="#fff" stroke-width="1.5" marker-end="url(#ar)"/>
+      <g font-size="9">
+        <rect x="152" y="180" width="182" height="52" fill="#2a2a2a" stroke="#555"/><text x="160" y="196" font-weight="700" fill="#F2B705">PROVE · Asli</text><text x="160" y="210" font-size="8" fill="#ddd">camera burst + GPS + gyro → hash</text><text x="160" y="222" font-size="8" fill="#ddd">signed in StrongBox/TEE + attestation</text>
+        <rect x="344" y="180" width="182" height="52" fill="#2a2a2a" stroke="#555"/><text x="352" y="196" font-weight="700" fill="#F2B705">SETTLE · Ledger</text><text x="352" y="210" font-size="8" fill="#ddd">co-signed, hash-chained IOUs</text><text x="352" y="222" font-size="8" fill="#ddd">nightly netting → UPI intents</text>
+        <rect x="152" y="244" width="374" height="44" fill="#2a2a2a" stroke="#555"/><text x="160" y="260" font-weight="700" fill="#F2B705">LOCAL DATA</text><text x="160" y="276" font-size="8" fill="#ddd">catalogue + stock (own shop) · lane distance table · offline OSM tiles · encrypted DB · agent trace</text>
+      </g>
+      <!-- arrows from channels -->
+      <line x1="120" y1="45" x2="150" y2="110" stroke="#151515" stroke-width="1.2" marker-end="url(#ar)"/>
+      <line x1="120" y1="87" x2="150" y2="116" stroke="#151515" stroke-width="1.2" marker-end="url(#ar)"/>
+      <line x1="120" y1="129" x2="150" y2="124" stroke="#151515" stroke-width="1.2" marker-end="url(#ar)"/>
+      <line x1="120" y1="171" x2="150" y2="132" stroke="#151515" stroke-width="1.2" marker-end="url(#ar)"/>
+      <!-- right side -->
+      <text x="560" y="18" font-size="9" font-weight="700" fill="#6d6a62" letter-spacing="1.5">LANE DEVICES</text>
+      <g font-size="9">
+        <rect x="560" y="28" width="130" height="44" fill="#f6f4ef" stroke="#d8d4c8"/><text x="568" y="44" font-weight="600">Shop phones (3–5)</text><text x="568" y="57" font-size="8" fill="#6d6a62">own stock · pick lists</text><text x="568" y="67" font-size="8" fill="#6d6a62">answer queries · co-sign</text>
+        <rect x="560" y="82" width="130" height="44" fill="#f6f4ef" stroke="#d8d4c8"/><text x="568" y="98" font-weight="600">Rider phones (2–5)</text><text x="568" y="111" font-size="8" fill="#6d6a62">routes · voice prompts</text><text x="568" y="121" font-size="8" fill="#6d6a62">proof capture + signing</text>
+        <rect x="560" y="136" width="130" height="44" fill="#f6f4ef" stroke="#d8d4c8"/><text x="568" y="152" font-weight="600">Customer</text><text x="568" y="165" font-size="8" fill="#6d6a62">ETA, UPI link,</text><text x="568" y="175" font-size="8" fill="#6d6a62">proof verification</text>
+        <rect x="560" y="190" width="130" height="44" fill="#ffffff" stroke="#bbb" stroke-dasharray="3 2"/><text x="568" y="206" font-weight="600">Cloud (optional)</text><text x="568" y="219" font-size="8" fill="#6d6a62">order intake relay ·</text><text x="568" y="229" font-size="8" fill="#6d6a62">encrypted backup</text>
+      </g>
+      <line x1="540" y1="50" x2="558" y2="50" stroke="#151515" stroke-width="1.2" marker-end="url(#ar)"/>
+      <line x1="540" y1="104" x2="558" y2="104" stroke="#151515" stroke-width="1.2" marker-end="url(#ar)"/>
+      <line x1="540" y1="158" x2="558" y2="158" stroke="#151515" stroke-width="1.2" marker-end="url(#ar)"/>
+      <line x1="540" y1="212" x2="558" y2="212" stroke="#151515" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ar)"/>
+      <!-- mesh -->
+      <rect x="10" y="312" width="680" height="38" fill="#F2B705"/>
+      <text x="22" y="329" font-size="10" font-weight="700">LANE MESH</text>
+      <text x="22" y="343" font-size="8.5">Nearby Connections (P2P_CLUSTER) · Bluetooth + Wi-Fi Direct · every message hardware-signed · works with no internet · any phone can become hub</text>
+    </svg>
+    <div class="cap">Figure 2. System architecture. The hub phone does the thinking, the lane devices do the work, and the mesh connects them with or without the internet.</div>
+  </div>
+
+  <h2>The seven modules at a glance</h2>
+  <table>
+    <thead><tr><th style="width:4%">#</th><th style="width:20%">Module</th><th>Core technology</th><th style="width:15%">Tier</th></tr></thead>
+    <tbody>
+      <tr><td>5.1</td><td>Order understanding</td><td>Speech recognition (IndicConformer or Whisper via sherpa-onnx or whisper.cpp) · small Gemma via LiteRT-LM · EmbeddingGemma · alias table</td><td><span class="tagp p0">P0</span></td></tr>
+      <tr><td>5.2</td><td>Lane mesh and stock</td><td>Nearby Connections · Keystore-signed messages · hold protocol · barcode onboarding</td><td><span class="tagp p0">P0</span></td></tr>
+      <tr><td>5.3</td><td>AI + quantum-inspired dispatch</td><td>C++ trip generator · QUBO · Simulated Bifurcation · exact certificate · annealing polish</td><td><span class="tagp p0">P0</span> CPU · <span class="tagp p1">P1</span> GPU</td></tr>
+      <tr><td>5.4</td><td>Rider app</td><td>MapLibre with offline OSM · precomputed distance matrix for the lane · offline text-to-speech</td><td><span class="tagp p0">P0</span></td></tr>
+      <tr><td>5.5</td><td>Asli proof of delivery</td><td>Camera2 burst · gyroscope and GPS · Keystore/StrongBox signing · key attestation</td><td><span class="tagp p0">P0</span> <span class="tagp p1">P1</span> <span class="tagp p2">P2</span></td></tr>
+      <tr><td>5.6</td><td>Ledger and settlement</td><td>Hash-chained co-signed IOUs · Room + SQLCipher · netting · UPI intents</td><td><span class="tagp p0">P0</span></td></tr>
+      <tr><td>5.7</td><td>Munshi agent</td><td>Gemma function calling · tool schema validation · trace log · explanations</td><td><span class="tagp p0">P0</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Section 5.1</div>
+  <h1>Order understanding</h1>
+  <p class="lede">Goal: turn a voice note or text in any lane language into a confirmed order that matches the catalogue, fast enough that the rider is moving within seconds.</p>
+
+  <h3>Pipeline</h3>
+  <ol>
+    <li><b>Intake.</b> Orders arrive through the companion app, the Android share sheet (forward a WhatsApp voice note or text to KiranaQ), the counter mic, or the ONDC adapter. Each becomes an <code>OrderEnvelope</code> with its channel, customer ID, payload and time.</li>
+    <li><b>Speech to text</b> (voice only). On-device streaming recognition. Before committing, <b>test two candidates on our own 30-note test set</b> covering Hindi, Kannada, English and code-mixed speech: AI4Bharat IndicConformer (Hindi and Kannada models, run through sherpa-onnx), and Whisper-small or a distilled variant (whisper.cpp). Keep whichever has the lower word error rate on grocery vocabulary.</li>
+    <li><b>Fast path</b> (most text orders). A rules-based tokenizer handles quantities ("do", "ek", "aadha kilo", "2", "500 g") and units, and the item phrase is matched to the catalogue with embeddings. If every line matches with high confidence, the parse is done in under 0.3 s with no LLM.</li>
+    <li><b>LLM path</b> (voice or messy text). A small Gemma model (Gemma 3n E2B, or a newer E2B model if LiteRT-LM has a faster build) runs on the GPU or NPU and is prompted to emit <i>only</i> JSON matching a fixed schema, with few-shot examples in all four language styles. The output is checked against the schema. If it is invalid, it retries once, then falls back to a confirmation screen.</li>
+    <li><b>Catalogue match.</b> EmbeddingGemma embeds each item phrase and compares it with the lane catalogue's vectors plus an alias table ("tamatar", "tomato", "ಟೊಮೇಟೊ", "tomatoes"). Restricting matches to the catalogue also <b>corrects speech recognition errors</b>, because a misheard "tamater" still lands on tomato.</li>
+    <li><b>Confidence gate.</b> If any line falls below the threshold, the shopkeeper sees the order with that line highlighted and confirms it with one tap. This keeps a human in the loop wherever it matters.</li>
+  </ol>
+
+<pre><span class="c">// Output of 5.1, handed to Munshi → find_stock()</span>
+{"order":"A","channel":"voice","lang":"hi-en","customer":"cust_0142",
+ "items":[{"sku":"amul_taaza_500ml","q":2,"conf":0.97},
+          {"sku":"maggi_4pk","q":1,"conf":0.95},
+          {"sku":"tomato_loose","q":0.5,"unit":"kg","conf":0.91}],
+ "deliver_to":{"lat":12.9969,"lng":77.5701},"promise_min":10}</pre>
+
+  <h3>Why this design scores well</h3>
+  <ul>
+    <li><b>Use of AI (20 at the Final):</b> three on-device models (speech, LLM, embeddings) each do a job that couldn't be done without them, and none is there for show.</li>
+    <li><b>HackTracker:</b> the fast path means the LLM runs only when it's needed, which keeps battery and heat down at peak.</li>
+    <li><b>Feasibility:</b> catalogue-constrained output plus a confirm screen means a wrong parse never silently becomes a wrong delivery.</li>
+  </ul>
+
+  <h3>What to measure and show</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>How</th><th class="num">Target</th></tr></thead>
+    <tbody>
+      <tr><td>Speech word error rate on grocery notes</td><td>30-note test set, 4 language styles</td><td class="num">≤ 20%</td></tr>
+      <tr><td>Order line accuracy (SKU + quantity)</td><td>The same set plus 30 text orders</td><td class="num">≥ 90%</td></tr>
+      <tr><td>Voice note to order JSON, p50 / p95</td><td>On-device timer, shown on screen</td><td class="num">≤ 3 s / ≤ 5 s</td></tr>
+      <tr><td>Text to order JSON, fast path</td><td>On-device timer</td><td class="num">≤ 0.3 s</td></tr>
+      <tr><td>Peak LLM memory</td><td>Android memory profiler</td><td class="num">≤ 3 GB</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Section 5.2 and 5.4</div>
+  <h1>Lane mesh, stock and rider app</h1>
+
+  <h2>5.2 Joining a lane</h2>
+  <ol>
+    <li><b>Install and create a key.</b> Each shop's phone generates a signing key pair inside Android Keystore (backed by StrongBox when available). The private key never leaves the hardware.</li>
+    <li><b>Join by QR.</b> Shops scan each other's QR codes, which carry a public key, the shop name and a location. The lane becomes a trusted group, and messages from unknown keys are dropped.</li>
+    <li><b>Onboard the catalogue, barcode first.</b> The shopkeeper scans packets with the camera (ML Kit on-device barcode reading of EAN-13 codes), and each code maps to a product from an open product list we seed. Loose items like vegetables and rice are added by voice: "tamatar, kilo mein, 40 rupaye" (tomatoes, sold by the kilo, 40 rupees). Target: under 10 minutes for 50 to 100 core items. <span class="tagp p2">P2</span> Shelf photos read by a vision model.</li>
+    <li><b>Keep stock live with voice billing.</b> While billing walk-in customers, the shopkeeper says "do Amul Taaza, ek Parle-G" and the counts go down. Packing a KiranaQ order decrements stock automatically.</li>
+  </ol>
+
+  <h2>The availability protocol (never sales)</h2>
+<pre><span class="c">// hub → all lane shops (signed by hub key)</span>
+QUERY  {qid, items:[{sku, qty}], needed_by: t+120s}
+<span class="c">// each shop → hub (signed by shop key); answers only for itself</span>
+OFFER  {qid, shop, items:[{sku, qty_available_up_to_requested}], hold_id, hold_expires: t+180s}
+<span class="c">// hub → shop, after solving</span>
+COMMIT {hold_id, sku_qty:[...], rider, pickup_eta}   |   RELEASE {hold_id}</pre>
+  <ul>
+    <li>A shop replies only with what it could supply, capped at the amount asked for, so it never reveals total stock or sales.</li>
+    <li>Holds expire automatically after 3 minutes. If two orders want the last unit, the solver's conflict penalty (Section 5.3) settles it.</li>
+    <li><b>Transport:</b> Nearby Connections in <code>P2P_CLUSTER</code> mode works phone to phone over Bluetooth and Wi-Fi Direct with no router. Messages are small JSON, under 1 KB.</li>
+    <li><b>Hub failover</b> <span class="tagp p1">P1</span>: lane state (open orders, holds, plans) is replicated to every shop phone. If the hub goes quiet for 15 s, the next phone in key order takes over.</li>
+  </ul>
+
+  <h2>5.4 The rider app</h2>
+  <ul>
+    <li><b>Offline map:</b> MapLibre with an OSM extract of the lane and about 1 km around it. A distance matrix between shops and customer blocks is precomputed on the device with Dijkstra over the street graph and cached.</li>
+    <li><b>Travel-time model:</b> about 250 m per minute by bike (configurable), plus 1 minute per pickup and 1 minute per drop. The model is recalibrated from riders' real trip times, a nice learning-loop detail to mention.</li>
+    <li><b>Instructions:</b> numbered stops, what to collect at each, and spoken prompts in Hindi or Kannada using Android's offline text-to-speech, so riders don't need to read while riding.</li>
+    <li><b>Status:</b> taps for "picked up" and "delivered" feed back into the solver, which re-plans riders who haven't left yet.</li>
+  </ul>
+
+  <div class="callout"><b>Demo hardware at the Final:</b> the iQOO 16 is the hub, the team's own phones play the other shops, the rider and the customer, and a printed lane map sits on the table. <b>Confirm with the organisers on day 1 that other phones may take part.</b> If they may not, a "lane simulator" mode runs every role in split view on the iQOO 16 using the same protocol over loopback.</div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Section 5.3</div>
+  <h1>The AI + quantum-inspired dispatch engine</h1>
+  <p class="lede">When orders arrive together, which shop supplies what, which rider goes and which orders share a trip are one joint decision. AI turns language into that problem. A quantum-inspired optimiser solves it. <b>The optimiser is built and benchmarked</b>: the code is in <code>solver/</code>, and the numbers below come from running it.</p>
+
+  <h2>Where AI meets the optimiser</h2>
+  <table>
+    <thead><tr><th style="width:20%">Hand-off</th><th style="width:40%">What the AI does</th><th>What the optimiser receives</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Speech to order</b></td><td>Speech recognition and Gemma turn "do packet Amul Taaza, ek Maggi, aadha kilo tamatar" into checked JSON (Section 5.1).</td><td>One order: a location, a 10-minute deadline and three stock items</td></tr>
+      <tr><td><b>2. Instruction to weight</b></td><td>"Priya ko pehle bhejo" (send Priya's first) becomes <code>{"order":"A","priority":2}</code>.</td><td>Lateness on order A costs double. Priority is limited to 1 to 3, and stock, rider and one-delivery rules can't be changed by the AI.</td></tr>
+      <tr><td><b>3. Plan to explanation</b></td><td>Munshi puts the engine's recorded costs into the shopkeeper's language.</td><td>Nothing. The AI explains the plan and never edits it.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small"><b>Status:</b> the optimiser is built and already accepts the priority weight. The speech, language and explanation steps are designed and still have to be built and tested.</p>
+
+  <h2>Step 1: list the possible trips</h2>
+  <p>For each rider and each group of 1 to 3 orders, the engine finds the fewest shops that can supply the basket and tries every visiting order, with pickups before drops. A trip's cost is its minutes, plus 2 for using a rider, plus 10 for any broken 10-minute promise and 4 more per minute late. Each rider keeps about 120 of the best trips. That makes 28 trips on an ordinary evening, 675 at 15 orders and 1,200 at 30.</p>
+
+  <h2>Step 2: write the choice as a QUBO</h2>
+  <p>QUBO stands for Quadratic Unconstrained Binary Optimisation. Each trip <i>p</i> is a yes-or-no variable <i>z</i>. Its gain is the cost of leaving its orders waiting (40 each) minus the cost of the trip.</p>
+<pre>minimise  E(z) =  − Σ_p gain_p · z_p                    <span class="c">reward useful trips</span>
+                  + A · Σ_{p,q share an order} z_p · z_q    <span class="c">deliver each order once</span>
+                  + A · Σ_{p,q share a rider}  z_p · z_q    <span class="c">one trip per rider at a time</span>
+                  + A · Σ_{p,q want the same last unit} z_p · z_q   <span class="c">no double-selling</span></pre>
+  <p>Gains are scaled so the largest is 1. With A just above 1, dropping one of two clashing trips always lowers the energy, so the lowest-energy answer never contains a clashing pair. We checked this by brute force on 60 small lanes: the QUBO minimum matched the true best dispatch every time.</p>
+
+  <h2>Step 3: Simulated Bifurcation proposes</h2>
+  <p>Simulated Bifurcation came out of research on quantum bifurcation machines, which are networks of nonlinear oscillators. Toshiba's researchers kept the classical equations of motion and dropped the quantum hardware (Goto et al., <i>Science Advances</i>, 2021). Each trip becomes a particle with position x and momentum y. As a control value ramps up, every particle is pushed to +1 (take the trip) or −1 (leave it).</p>
+<pre><span class="y">for</span> (step <span class="y">in</span> 1..300) {                                   <span class="c">// 64 independent copies run side by side</span>
+    a = step / 300                                        <span class="c">// ramps 0 → 1</span>
+    y += dt * ( -(1 - a) * x + c0 * force(x) )            <span class="c">// force = −slope of the QUBO energy</span>
+    x += dt * y
+    <span class="y">if</span> (|x| &gt; 1) { x = sign(x); y = 0 }                  <span class="c">// walls</span>
+}</pre>
+  <p><b>Two choices that made it work here.</b> Each of the 64 copies gets its own penalty and coupling strength, because one shared setting was fragile and landed 7 to 11% short in our first tests. And because clashes come in groups (everything on one rider, everything covering one order), the engine adds up each group once per step instead of multiplying by a full 1,200 × 1,200 matrix.</p>
+
+  <h2>Step 4: certify or polish, then pass the gate</h2>
+  <ul>
+    <li><b>Up to 16 orders:</b> an exact search starts from that proposal and proves the best answer. It finished with a proof on 100 of 100 lanes at 15 orders.</li>
+    <li><b>Above 16 orders:</b> exact search can't finish in time, so a 70 ms annealing pass improves the proposal.</li>
+    <li><b>Always:</b> a rule check rejects any dispatch that double-books a rider, an order or stock. No invalid dispatch got through in any benchmark run.</li>
+  </ul>
+
+  <h2>What we measured</h2>
+  <p class="small">100 random lanes per size, generated from seeds that tuning never used. One core of a Ryzen 9 8940HX laptop, using 128-bit vectors, the same width as the phone's NEON units. <b>These are not phone timings.</b> "Gap" is how far a method's average result falls below the best plan any method found.</p>
+  <table style="break-inside:avoid">
+    <thead><tr><th rowspan="2">Method</th><th colspan="2">4 orders, 2 riders</th><th colspan="2">15 orders, 5 riders</th><th colspan="2">30 orders, 8 riders</th></tr>
+    <tr><th class="num">Gap</th><th class="num">Time</th><th class="num">Gap</th><th class="num">Time</th><th class="num">Gap</th><th class="num">Time</th></tr></thead>
+    <tbody><tr><td>Greedy: best trip first</td><td class="num">0.8%</td><td class="num">&lt; 0.1 ms</td><td class="num">12.3%</td><td class="num">&lt; 0.1 ms</td><td class="num">19.6%</td><td class="num">&lt; 0.1 ms</td></tr><tr><td>Random tries, same time as engine</td><td class="num">0.0%</td><td class="num">0.6 ms</td><td class="num">0.3%</td><td class="num">75 ms</td><td class="num">5.9%</td><td class="num">117 ms</td></tr><tr><td>Simulated Bifurcation alone</td><td class="num">0.1%</td><td class="num">0.6 ms</td><td class="num">0.2%</td><td class="num">39 ms</td><td class="num">3.6%</td><td class="num">134 ms</td></tr><tr><td>Simulated annealing, same time as engine</td><td class="num">0.0%</td><td class="num">0.6 ms</td><td class="num">0.5%</td><td class="num">75 ms</td><td class="num">0.7%</td><td class="num">117 ms</td></tr><tr><td>Exact search, stopped at 1 s</td><td class="num">0.0%</td><td class="num">&lt; 0.1 ms</td><td class="num">0.0%</td><td class="num">32 ms</td><td class="num">4.7%</td><td class="num">1000 ms</td></tr><tr><td><b>KiranaQ engine</b></td><td class="num">0.0%</td><td class="num">0.6 ms</td><td class="num">0.0%</td><td class="num">75 ms</td><td class="num">0.6%</td><td class="num">117 ms</td></tr></tbody>
+  </table>
+  <table style="break-inside:avoid">
+    <thead><tr><th rowspan="2">Whole rush, until every order is out</th><th colspan="2">4 orders, 2 riders</th><th colspan="2">15 orders, 5 riders</th><th colspan="2">30 orders, 8 riders</th></tr>
+    <tr><th class="num">On time</th><th class="num">Trips / 100</th><th class="num">On time</th><th class="num">Trips / 100</th><th class="num">On time</th><th class="num">Trips / 100</th></tr></thead>
+    <tbody><tr><td>One order per trip, first come first served</td><td class="num">85.5%</td><td class="num">100</td><td class="num">58.5%</td><td class="num">100</td><td class="num">46.8%</td><td class="num">100</td></tr><tr><td>Greedy</td><td class="num">94.2%</td><td class="num">48</td><td class="num">83.7%</td><td class="num">46</td><td class="num">69.2%</td><td class="num">46</td></tr><tr><td><b>KiranaQ engine</b></td><td class="num">96.5%</td><td class="num">50</td><td class="num">91.8%</td><td class="num">38</td><td class="num">76.2%</td><td class="num">43</td></tr></tbody>
+  </table>
+  <p class="small muted">All three rows share the lane's stock. Orders the lane can't fill (about 4%, 7% and 15%) count as not on time. Listing trips, building the QUBO and solving take 90 ms at the median for 15 orders (slowest 5%: over 216 ms) and 271 ms for 30.</p>
+
+  <div class="callout">
+    <h3>What these numbers do and don't support</h3>
+    <ul>
+      <li><b>Say:</b> planning the lane jointly lifts on-time delivery from 58.5% to 91.8% in a simulated 15-order rush, with 38 trips per 100 orders instead of 100.</li>
+      <li><b>Say:</b> at 30 orders the engine gets within 0.6% of the best known plan in about 117 ms, while exact search is still 4.7% short after a full second.</li>
+      <li><b>Don't say</b> Simulated Bifurcation beats classical methods. At 15 orders exact search alone is enough. At 30, plain simulated annealing ties with our engine (0.7% against 0.6%).</li>
+      <li><b>The case for keeping it:</b> it updates every variable at once across 64 copies, which suits a GPU. Annealing changes one trip at a time. Whether that pays off on the iQOO 16 is the experiment for the Final.</li>
+    </ul>
+  </div>
+
+  <h2>On the phone, and on real quantum hardware</h2>
+  <ul>
+    <li><b>CPU first</b> <span class="tagp p0">P0</span>: the engine is one C++ header with no dependencies, so it can be compiled into the app with the Android NDK.</li>
+    <li><b>GPU next</b> <span class="tagp p1">P1</span>: move step 3 to a Vulkan compute shader and keep it only if it beats the CPU on time <i>and</i> battery at 30 orders.</li>
+    <li><b>Quantum hardware, optional</b> <span class="tagp p2">P2</span>: <code>solver/demo_qubo.json</code> holds the 7:42 PM scene as a standard QUBO that a quantum annealer's software could load. We haven't run it on one. KiranaQ doesn't depend on it, because dispatch has to work offline.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Section 5.5, 5.6 and 5.7</div>
+  <h1>Proof, ledger and agent</h1>
+
+  <h2>5.5 Asli: proof of delivery that can't be faked</h2>
+<pre>bundle    = { order_id, rider_id, t_utc, gps:{lat,lng,acc}, photo_sha256, gyro_trace_sha256, app_build }
+signature = Sign_ES256( Keystore[rider_key, StrongBox if available], SHA256(canonical_json(bundle)) )
+proof     = { bundle, signature, attestation_cert_chain }   <span class="c">→ stored locally, sent to the hub, QR for the customer</span></pre>
+  <ul>
+    <li><span class="tagp p0">P0</span> <b>Signed and attested.</b> The key attestation certificate chain shows the key lives in secure hardware on a genuine, unmodified device. Anyone with the app, or the static verify page, can check the signature and the chain.</li>
+    <li><span class="tagp p1">P1</span> <b>Liveness.</b> A 1-second burst of 5 to 8 frames plus gyroscope samples. Optical flow between frames must be consistent with the rotation the gyroscope measured, otherwise the proof is flagged.</li>
+    <li><span class="tagp p2">P2</span> <b>Photo-of-a-screen detection.</b> Look for parallax that doesn't match the motion, moiré patterns and screen refresh banding. Label it "experimental" on screen.</li>
+    <li><b>Privacy:</b> the bundle contains hashes, not the photo itself. The photo stays on the rider's phone unless there is a dispute.</li>
+  </ul>
+
+  <h2>5.6 Ledger and settlement</h2>
+  <ul>
+    <li><b>Entry:</b> <code>{seq, prev_hash, from_shop, to_shop, amount_paise, reason:{order, sku, qty}, t}</code>, signed by <b>both</b> shops' keys. The receiving shop countersigns when its phone confirms the pickup. Until then the entry shows as "pending".</li>
+    <li><b>Storage:</b> Room on top of SQLCipher (encrypted). Entries sync over the mesh as they happen, and the hash chain makes any edit easy to detect.</li>
+    <li><b>Nightly netting:</b> sum the IOUs into one net balance per pair of shops. "Minimise the number of transfers" is a small greedy problem. Each shop then gets a <code>upi://pay?pa=…&amp;am=…&amp;tn=KiranaQ-net-2026-12-18</code> intent for each payment it owes.</li>
+    <li><b>Regulatory posture:</b> KiranaQ never holds or moves money. It records IOUs and opens the shop's own UPI app. That keeps it out of payment-licence territory, which is worth saying if a judge asks.</li>
+  </ul>
+
+  <h2>5.7 Munshi, the dispatch agent</h2>
+  <p>Munshi is the on-device LLM with a fixed set of tools. <b>It orchestrates and explains, and the tools do the work.</b> Every call is checked against a schema and logged, and the trace is visible on screen.</p>
+  <table>
+    <thead><tr><th style="width:22%">Tool</th><th style="width:40%">Does</th><th>Guardrail</th></tr></thead>
+    <tbody>
+      <tr><td><code>parse_order</code></td><td>Runs the 5.1 pipeline</td><td>Output checked against the JSON schema; low confidence goes to the human confirm screen</td></tr>
+      <tr><td><code>find_stock</code> / <code>hold_stock</code></td><td>Sends QUERY and receives OFFERs over the mesh</td><td>Holds expire after 3 minutes; quantities can't exceed what was offered</td></tr>
+      <tr><td><code>solve_dispatch</code></td><td>Runs the plan generator, the QUBO and bSB, then the feasibility check</td><td>Deterministic; the LLM can't edit the plan</td></tr>
+      <tr><td><code>notify</code></td><td>Sends pick lists, routes and the customer ETA</td><td>Uses templates only, never free text, for customer messages</td></tr>
+      <tr><td><code>ledger_entry</code></td><td>Creates an IOU for countersigning</td><td>Amount calculated from catalogue prices, never from LLM text</td></tr>
+      <tr><td><code>explain</code></td><td>Answers "why?" in the user's language</td><td>Built from the solver's recorded decision factors, not invented</td></tr>
+    </tbody>
+  </table>
+<pre><span class="c">// example agent trace (format of trace.jsonl; timings are illustrative)</span>
+19:42:07.112  parse_order(A)        ok  2.41s  conf=0.91
+19:42:07.140  find_stock(A,B,C)     ok  0.18s  offers=4 holds=6
+19:42:07.351  solve_dispatch(n=14)  ok  0.001s backend=cpu  certified=true    trips=2
+19:42:07.360  notify(shops,riders)  ok  0.04s
+19:42:07.401  ledger_entry(x2)      pending_cosign</pre>
+  <p class="small muted">Why this matters: HackTracker records "how its AI agents behave". A bounded, logged, validated agent whose steps match the repo is exactly the integrity story we want evaluators to see.</p>
+</section>
+
+<!-- ============ 6. PHONE ============ -->
+<section class="section">
+  <div class="eyebrow">Section 6</div>
+  <h1>Using the iQOO 16 well</h1>
+  <p class="lede">At the Final, 60 of 100 points depend on what the build does on the phone, and HackTracker records it. The aim is to use many capabilities, each for a real reason, and to use them efficiently.</p>
+
+  <h2>Capability map</h2>
+  <table>
+    <thead><tr><th style="width:22%">Phone capability</th><th style="width:40%">What KiranaQ uses it for</th><th>Signal HackTracker should see</th></tr></thead>
+    <tbody>
+      <tr><td>Microphone</td><td>Voice orders and voice billing at the counter</td><td>Short bursts while recording; not always on</td></tr>
+      <tr><td>GPU (Adreno)</td><td>LLM inference through LiteRT-LM; bSB on Vulkan at peak load</td><td>Short spikes tied to orders, then idle</td></tr>
+      <tr><td>NPU (Hexagon)</td><td>LLM and embeddings where LiteRT has a delegate; bSB as a stretch goal</td><td>Lower power per inference than the GPU</td></tr>
+      <tr><td>CPU (NEON)</td><td>Plan generation, small solves, rule-based parsing</td><td>Brief multithreaded bursts</td></tr>
+      <tr><td>Camera</td><td>Barcode onboarding; burst capture for proofs</td><td>Used on demand only</td></tr>
+      <tr><td>Gyroscope and accelerometer</td><td>Proof liveness trace</td><td>Sampled only during capture</td></tr>
+      <tr><td>GPS</td><td>Proof location; rider position</td><td>Coarse location while idle, fine only during delivery</td></tr>
+      <tr><td>Bluetooth and Wi-Fi Direct</td><td>The lane mesh through Nearby Connections</td><td>Continuous but low duty cycle</td></tr>
+      <tr><td>Secure hardware (StrongBox/TEE)</td><td>Shop and rider keys, proof signing, IOU co-signing, attestation</td><td>Keystore operations</td></tr>
+      <tr><td>Display (up to 165 Hz)</td><td>Live lane map, solver animation, trace view</td><td>Smooth frame rate even while inference runs</td></tr>
+      <tr><td>Speaker and text-to-speech</td><td>Rider prompts, Munshi's spoken explanations</td><td>Brief</td></tr>
+      <tr><td>Battery (8,400 mAh)</td><td>Hub runs a full evening shift</td><td>Battery drain per hour, reported in the app</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Performance budget (targets, measured during the 30 hours)</h2>
+  <table>
+    <thead><tr><th>Budget line</th><th class="num">Target</th><th>How we hold it</th></tr></thead>
+    <tbody>
+      <tr><td>Voice to route, p50 / p95</td><td class="num">≤ 5 s / ≤ 8 s</td><td>Streaming speech recognition, short JSON output, LLM kept loaded during peak hours</td></tr>
+      <tr><td>Text to route</td><td class="num">≤ 1 s</td><td>The fast path skips the LLM</td></tr>
+      <tr><td>Plan and solve 15 orders, median</td><td class="num">≤ 100 ms</td><td>90 ms on one laptop core today; measure on the iQOO 16</td></tr>
+      <tr><td>UI frame time during inference</td><td class="num">no jank</td><td>All ML work off the main thread; Compose baseline profiles</td></tr>
+      <tr><td>Hub battery drain under the stress test</td><td class="num">measure, then lower</td><td>Unload the LLM after 10 min idle; batch mesh messages; dim the screen</td></tr>
+      <tr><td>Thermal</td><td class="num">no throttling</td><td>Run the 15-order stress test for 30 min; watch the thermal status API</td></tr>
+      <tr><td>Memory</td><td class="num">≤ 4 GB app total</td><td>One LLM instance, memory-mapped weights, embeddings cached</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Integrity checklist</h2>
+  <div class="grid2">
+    <ul class="small">
+      <li>Fresh repo; <b>commit at least hourly</b> with clear messages; tag at the freeze.</li>
+      <li><code>THIRD_PARTY.md</code>: every model, dataset and library, with its licence (Gemma terms, OSM ODbL attribution, sherpa-onnx, ML Kit, MapLibre and so on).</li>
+      <li>Agent trace (<code>trace.jsonl</code>) and an in-app performance log, so the team can show the same story HackTracker records.</li>
+    </ul>
+    <ul class="small">
+      <li>No personal accounts or data on the iQOO 16. Demo customers and orders are synthetic or used with consent.</li>
+      <li>Never interfere with HackTracker: don't kill background services, root, or disable features.</li>
+      <li>Get consent from any real shopkeeper filmed. No iQOO or vivo logos or device images in the deck or video.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 7. BUSINESS ============ -->
+<section class="section">
+  <div class="eyebrow">Section 7</div>
+  <h1>Business viability</h1>
+  <p class="lede">The shops pay because KiranaQ wins them orders they currently lose and saves rider trips, with no commission. The software costs almost nothing to serve because the computing happens on phones the shops already own or are about to buy.</p>
+
+  <h2>Who pays and how much</h2>
+  <table>
+    <thead><tr><th style="width:22%">Plan</th><th>What's included</th><th class="num">Price</th></tr></thead>
+    <tbody>
+      <tr><td><b>Solo</b> (free)</td><td>Voice billing, stock count, barcode onboarding, the shop's own delivery proofs</td><td class="num">₹0</td></tr>
+      <tr><td><b>Lane</b></td><td>Pooled orders, dispatch solver, rider app, shop-to-shop ledger and netting, Munshi</td><td class="num">₹299 per shop per month</td></tr>
+      <tr><td><b>Later</b></td><td>Pooled replenishment orders to distributors (lane-level demand, opt-in), and a hosted ONDC fulfilment connector</td><td class="num">Lead fee or revenue share</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">There is no commission per order. That is a deliberate contrast with aggregators and the strongest one-line sales pitch to a shopkeeper.</p>
+
+  <h2>Unit economics for one lane <span class="muted small">(illustrative assumptions, to replace with numbers from the lane interviews)</span></h2>
+  <table>
+    <thead><tr><th>Assumption or result</th><th class="num">Value</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Shops per lane</td><td class="num">4</td><td>Demo lane</td></tr>
+      <tr><td>Delivery orders per day across the lane</td><td class="num">60</td><td>15 per shop; <b>verify with the shopkeepers</b></td></tr>
+      <tr><td>Orders refused or partly filled today</td><td class="num">15% (9 a day)</td><td>Ask shops how often they say no</td></tr>
+      <tr><td>Of those recovered by pooling</td><td class="num">7 a day</td><td>Assumption</td></tr>
+      <tr><td>Average basket × gross margin</td><td class="num">₹300 × 15% = ₹45</td><td>Typical kirana margin range; verify</td></tr>
+      <tr><td><b>Recovered margin</b></td><td class="num">≈ ₹9,450 a month</td><td>7 × ₹45 × 30</td></tr>
+      <tr><td>Trips saved by batching</td><td class="num">≈ 12 a day</td><td>Measure in the solver benchmark</td></tr>
+      <tr><td>Cost per rider trip (fuel and time)</td><td class="num">≈ ₹15</td><td>Assumption</td></tr>
+      <tr><td><b>Trip savings</b></td><td class="num">≈ ₹5,400 a month</td><td>12 × ₹15 × 30</td></tr>
+      <tr><td><b>Value to the lane</b> vs <b>price</b></td><td class="num">≈ ₹14,850 vs ₹1,196</td><td>About 12× return for the shops</td></tr>
+      <tr><td>Our cost to serve</td><td class="num">≈ ₹15 per shop per month</td><td>Sync and backup only, since computing is on the device; gross margin above 90%</td></tr>
+      <tr><td>Customer acquisition cost</td><td class="num">≈ ₹500 per shop</td><td>Commission to a distributor's salesman for onboarding; pays back in under 2 months</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Market size</h2>
+  <ul>
+    <li><b>Total:</b> India has over 1.2 crore kiranas (a widely cited industry estimate), with about 91% of grocery spend (Redseer, 2025).</li>
+    <li><b>Serviceable now:</b> urban kiranas that already deliver, in metros and tier-1 cities where quick commerce competes. <i>If</i> 10 lakh of them adopt the Lane plan (under 10% of the total; an assumption), that is 10,00,000 × ₹299 × 12 ≈ <b>₹359 crore of annual recurring revenue</b>.</li>
+    <li><b>Why now:</b> quick commerce is about $13 billion in gross sales and growing; kiranas are visibly under pressure; and UPI, ONDC and capable on-device AI phones all exist.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Section 7, continued</div>
+  <h1>Go-to-market and competition</h1>
+
+  <h2>Go-to-market, one lane at a time</h2>
+  <ol>
+    <li><b>Seed lanes</b> where shops already lend each other stock informally, which is common. One willing shopkeeper recruits the neighbours, because pooling only works if the neighbours join too.</li>
+    <li><b>Channel:</b> FMCG distributor salesmen visit every kirana each week. Pay them a commission per onboarded shop, and the lane-level demand view also helps their own reordering.</li>
+    <li><b>Associations and ONDC:</b> work with kirana trade associations and ONDC seller apps, with KiranaQ as the <i>fulfilment layer</i> behind their orders.</li>
+    <li><b>Density first:</b> win one ward (for example Malleshwaram), then expand ward by ward. Each lane's value grows with every shop that joins.</li>
+  </ol>
+
+  <h2>The competitive landscape</h2>
+  <table>
+    <thead><tr><th style="width:24%">Player</th><th style="width:38%">What they do</th><th>How KiranaQ differs</th></tr></thead>
+    <tbody>
+      <tr><td>Blinkit, Zepto, Swiggy Instamart</td><td>Dark stores with 10-minute delivery; they compete with kiranas</td><td>The kirana keeps the customer, the margin and the data. No commission.</td></tr>
+      <tr><td>ONDC seller apps</td><td>List one shop on the network</td><td>Multi-shop baskets, rider planning and proof. Complementary, as the fulfilment layer.</td></tr>
+      <tr><td>Khatabook, OkCredit</td><td>Ledger of customer credit</td><td>A shop-to-shop IOU ledger created by pooled orders, co-signed in hardware</td></tr>
+      <tr><td>Udaan, JioMart partner, distributor apps</td><td>Supply side: the shop buys stock</td><td>Complementary; lane demand could feed replenishment</td></tr>
+      <tr><td>Hyperlocal delivery (Porter, Rapido and similar)</td><td>Paid per trip</td><td>Uses the shops' own riders, batches trips and pools stock</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The moat</h2>
+  <ul>
+    <li><b>Lane network effects:</b> every shop that joins raises the lane's ability to fill a whole basket, so leaving gets costly.</li>
+    <li><b>Trust architecture:</b> availability-only sharing and hardware-signed records are hard to copy and are what make competitors willing to cooperate.</li>
+    <li><b>On-device cost structure:</b> serving costs stay close to zero, so a ₹299 price is profitable where server-heavy rivals can't match it.</li>
+  </ul>
+
+  <h2>Risks and how we address them</h2>
+  <table>
+    <thead><tr><th style="width:30%">Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Competing shops won't cooperate</td><td>Availability-only sharing; fairness bonus; guaranteed settlement through the ledger; start with lanes that already lend each other stock</td></tr>
+      <tr><td>Stock counts drift from reality</td><td>Voice billing, holds with timeouts, and a "can't fulfil" tap that triggers an instant re-plan</td></tr>
+      <tr><td>Speech recognition errors</td><td>Catalogue-constrained matching, confidence gate, one-tap confirmation</td></tr>
+      <tr><td>Shopkeepers aren't comfortable with tech</td><td>Voice-first interface, local languages, one screen per role</td></tr>
+      <tr><td>Hub phone fails</td><td>State is replicated; another phone takes over as hub</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Impact metrics we report</h2>
+  <p>Orders recovered each week, on-time rate (within 10 minutes), trips saved, disputes resolved by proof, and minutes of shopkeeper time saved on settlement. Present them per lane, then aggregated.</p>
+</section>
+
+<!-- ============ 8. SCORE MAP ============ -->
+<section class="section">
+  <div class="eyebrow">Section 8</div>
+  <h1>Score map</h1>
+  <p class="lede">For each rubric line, this shows what the evaluator needs to see and where we show it. Use it as a checklist for the video, the deck and the live demo.</p>
+
+  <h2>Round 1: The Idea <span class="muted small">(closed; the same story carries into Rounds 2 and 3)</span></h2>
+  <table>
+    <thead><tr><th style="width:20%">Criterion</th><th>Our evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Innovation <span class="pts">25</span></td><td>Pooling a lane into a "virtual dark store", plus an on-device quantum-inspired solver, plus hardware-signed proof and IOUs. No mainstream retail product combines these.</td></tr>
+      <tr><td>Mobile relevance <span class="pts">25</span></td><td>The phone is the server, the radio network, the notary and the ledger. Without the phone there is no product.</td></tr>
+      <tr><td>Feasibility <span class="pts">25</span></td><td>Built only from standard, proven APIs and open models; scope is tiered P0, P1 and P2; the solver is small enough for a phone by design.</td></tr>
+      <tr><td>Real-world impact <span class="pts">25</span></td><td>Kiranas stay competitive in their own neighbourhoods. It is private, works offline and charges no commission.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Round 2: The Prototype</h2>
+  <table>
+    <thead><tr><th style="width:24%">Criterion</th><th>What must be visible in the video and repo</th></tr></thead>
+    <tbody>
+      <tr><td>Technical merit and feasibility <span class="pts">35</span></td><td>The full loop running end to end on real phones, from voice note to proof to ledger. The solver benchmark against greedy and exact. On-screen timings. A clean repo with a README, an architecture diagram and tests for the solver and parser.</td></tr>
+      <tr><td>Innovation <span class="pts">20</span></td><td>The pooling idea, availability-only sharing, the QUBO with the honesty panel, the signed delivery proof.</td></tr>
+      <tr><td>Business viability <span class="pts">20</span></td><td>One slide each for pricing, unit economics, go-to-market and competitors. <b>A real shopkeeper on camera</b> describing the problem and their numbers.</td></tr>
+      <tr><td>Phone readiness <span class="pts">15</span></td><td>An airplane-mode segment. On-device models only. The capability list. Memory and latency readouts from the phone.</td></tr>
+      <tr><td>Presentation, on the team video <span class="pts">10</span></td><td>A three-minute script (Section 10). Real lane footage, clear audio, subtitles, and a single clear number at the end.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The Final, on the iQOO 16</h2>
+  <table>
+    <thead><tr><th style="width:24%">Criterion</th><th>What we show</th></tr></thead>
+    <tbody>
+      <tr><td>Working solution on the iQOO 16 <span class="pts">30</span></td><td>A live three-order scenario, then a 15-order peak stress test, then airplane mode, then hub failover. It works every time because P0 is frozen early.</td></tr>
+      <tr><td>Use of AI and the phone <span class="pts">20</span></td><td>Three on-device models, the GPU solver, the mesh, secure hardware and sensors, each with a reason (Section 6).</td></tr>
+      <tr><td>HackTracker performance and integrity <span class="pts">10</span></td><td>An efficient duty cycle, the agent trace, hourly commits, the attribution file, and no policy breaches.</td></tr>
+      <tr><td>Innovation and track fit <span class="pts g">15</span></td><td>FinTech and Commerce: orders, plus signed IOUs, plus UPI netting, which is how India actually transacts.</td></tr>
+      <tr><td>Business viability <span class="pts g">15</span></td><td>Updated unit economics using the numbers we measured from the shopkeepers, a pilot ask, and the road to 1,000 lanes.</td></tr>
+      <tr><td>Pitch <span class="pts g">10</span></td><td>Open with a real voice note and three phones dinging. One number. A confident Q&amp;A (Section 10).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 9. BUILD PLAN ============ -->
+<section class="section">
+  <div class="eyebrow">Section 9</div>
+  <h1>Build plan</h1>
+
+  <h2>Scope tiers</h2>
+  <table>
+    <thead><tr><th style="width:9%">Tier</th><th>Includes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tagp p0">P0</span></td><td>Text fast path and voice LLM path to order JSON · catalogue with barcode onboarding · lane mesh with QUERY, OFFER and COMMIT · plan generator, QUBO and bSB on CPU · greedy and exact baselines with the honesty panel · shop pick lists · rider route with offline map · signed proof (no liveness check) · co-signed IOUs with nightly netting and a UPI intent · Munshi with trace · airplane mode working</td></tr>
+      <tr><td><span class="tagp p1">P1</span></td><td>Vulkan GPU optimiser · stress test with 30 orders, 8 riders and 6 shops · burst and gyroscope liveness · hub failover · Kannada voice · spoken rider prompts · rolling re-optimisation · performance and battery panel</td></tr>
+      <tr><td><span class="tagp p2">P2</span></td><td>bSB on the NPU · detection of photos of a screen · shelf vision · a quantum-annealer export demo · distributor replenishment</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Team roles (for a team of three)</h2>
+  <div class="grid3">
+    <div class="card"><div class="k">AI lead</div><p>Module 5.1 (speech, LLM, embeddings, test set) and 5.7 (Munshi, its tools and the trace). Owns the voice-to-order timings.</p></div>
+    <div class="card"><div class="k">Systems lead</div><p>Module 5.3 (plans, QUBO, bSB on CPU and GPU, baselines, benchmark) and Section 6 performance. Owns the solver chart.</p></div>
+    <div class="card"><div class="k">Product and mesh lead</div><p>Modules 5.2, 5.4, 5.5 and 5.6 (mesh, rider app, proof, ledger), the lane relationship, the video, the deck and the business case.</p></div>
+  </div>
+
+  <h2>Round 2: the days that remain</h2>
+  <table>
+    <thead><tr><th style="width:13%">Day</th><th>AI lead</th><th>Systems lead</th><th>Product and mesh lead</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fri 18 Dec</b></td><td>Catalogue and alias table; text fast path; Gemma running through LiteRT-LM with the JSON schema; record the 30-note test set</td><td>Plan generator; QUBO; bSB on CPU; greedy; exact branch-and-bound; benchmark harness on the laptop</td><td>Nearby mesh with QUERY, OFFER, COMMIT and holds; shop pick-list screen. <b>Book a real lane for filming on 19 or 20 Dec.</b></td></tr>
+      <tr><td><b>Sat 19 Dec</b></td><td>Speech recognition comparison, then wire up the winner; Munshi tools, explanations and trace screen</td><td>Wire the solver into dispatch; honesty panel; rider route with offline map; start on the GPU path if the CPU path is solid</td><td>Signed proof; IOU ledger, netting and UPI intent; interview 3 shopkeepers about their real numbers</td></tr>
+      <tr><td><b>Sun 20 Dec</b></td><td colspan="3"><b>Morning:</b> film the full loop on the real lane, 3 takes, plus an airplane-mode take. <b>Afternoon:</b> benchmark chart, deck, README with diagram and <code>THIRD_PARTY.md</code>, edit the video. <b>Submit at least 4 hours before the cut-off</b>, after checking the exact time in the portal.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The Final: a 30-hour plan (26 and 27 Dec)</h2>
+  <table>
+    <thead><tr><th style="width:15%">Hours</th><th>Focus</th></tr></thead>
+    <tbody>
+      <tr><td>0 to 2</td><td>Check in. Set up the iQOO 16 with no personal accounts. Record its specs. Install the build. Capture an idle baseline (battery, heat). Confirm whether team phones may play other roles.</td></tr>
+      <tr><td>2 to 8</td><td>Profile on the iQOO 16: LLM backend (GPU or NPU), solver on CPU vs GPU, memory and frame rate. Fix what's slow.</td></tr>
+      <tr><td>8 to 14</td><td>Run the peak-load stress test for 30 minutes (15 orders, 5 riders, 6 shops). Thermal tuning. Rolling re-optimisation. <b>Mentor round 1:</b> show the loop plus the profiling results.</td></tr>
+      <tr><td>14 to 20</td><td>P1 features: liveness check, hub failover, Kannada. Rest in shifts, with one person always awake.</td></tr>
+      <tr><td>20 to 26</td><td>Polish the UI. Rehearse the airplane-mode and failover demos. Update the business numbers. <b>Mentor round 2.</b></td></tr>
+      <tr><td>26 to freeze</td><td>No new features. Five full rehearsals of the pitch and demo. Tag the repo at the freeze. Charge every phone.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>A rule for the Final:</b> P0 is frozen once it runs on the iQOO 16. Every new feature sits behind a switch, so a broken P1 feature can never break the demo.</div>
+</section>
+
+<!-- ============ 10. DEMO ============ -->
+<section class="section">
+  <div class="eyebrow">Section 10</div>
+  <h1>Demo, video and pitch</h1>
+
+  <h2>Round 2 team video (about 3 minutes; check the portal for the limit)</h2>
+  <table>
+    <thead><tr><th style="width:14%">Time</th><th>Shot</th></tr></thead>
+    <tbody>
+      <tr><td>0:00–0:12</td><td><b>Hook.</b> A real shopkeeper, in their own words: "Customer ne doodh, Maggi aur tamatar manga. Tamatar mere paas nahi. Maine mana kar diya." ("A customer asked for milk, Maggi and tomatoes. I don't stock tomatoes, so I said no.") Show a caption with the stat.</td></tr>
+      <tr><td>0:12–0:30</td><td><b>The insight.</b> A drone or wide shot of the lane: "The whole basket is within 150 metres. What's missing is coordination."</td></tr>
+      <tr><td>0:30–1:40</td><td><b>Live loop on the real lane.</b> Play the voice note. Three phones ding. The solver panel shows its result, with "1 trip saved". The rider follows numbered stops. Delivery proof shows ✓. The ledger nets to one UPI transfer. Show on-screen timings throughout.</td></tr>
+      <tr><td>1:40–2:10</td><td><b>Under the hood.</b> The architecture in 10 seconds. The honesty chart (greedy, exact, annealing and KiranaQ). Switch on airplane mode and the lane keeps working.</td></tr>
+      <tr><td>2:10–2:40</td><td><b>Business.</b> ₹299 per shop per month, no commission, about 12× return for the shops, go-to-market through distributors.</td></tr>
+      <tr><td>2:40–3:00</td><td><b>Close.</b> "Four kiranas. One phone. A 10-minute store." Then what we'll do on the iQOO 16 at the Final.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Final pitch (assume 5 minutes; adjust to the format announced)</h2>
+  <ol>
+    <li><b>0:00, live:</b> play a real voice note. Three phones on the table ding. Say nothing for 5 seconds.</li>
+    <li><b>0:20, the problem:</b> one sentence and one stat.</li>
+    <li><b>0:45, what just happened:</b> walk the lane map, the route and the solver panel. Ask Munshi "why?" and let it answer aloud.</li>
+    <li><b>2:00, the phone:</b> the capability map and the stress-test numbers measured on the iQOO 16. Switch on airplane mode live.</li>
+    <li><b>3:00, business:</b> pricing, a unit economics slide using the real shopkeeper numbers, and the go-to-market plan.</li>
+    <li><b>4:15, the close:</b> the delivery proof with ✓, the ledger settling, and the tagline.</li>
+  </ol>
+
+  <h2>Likely questions</h2>
+  <table>
+    <thead><tr><th style="width:32%">Question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>Why would competing kiranas cooperate?</td><td>Each earns margin on orders it would otherwise lose. They share availability only, never sales. Fairness rules spread the orders. Settlement is guaranteed. And many lanes already lend each other stock on paper.</td></tr>
+      <tr><td>Is this really quantum?</td><td>No. It is quantum-inspired. Simulated Bifurcation is a classical algorithm that came out of quantum bifurcation research. It uses no qubits, and we don't claim quantum advantage.</td></tr>
+      <tr><td>Then why not just use an exact solver?</td><td>We do, up to 16 orders, and it proved the best answer in 100 of 100 test lanes. At 30 orders it was still 4.7% short after a second, and our engine was 0.6% short in 117 ms.</td></tr>
+      <tr><td>Why not plain simulated annealing?</td><td>On one CPU core it does just as well, and we show that. Simulated Bifurcation updates every variable at once, which suits a GPU. We will test that on the iQOO 16 and keep whichever wins.</td></tr>
+      <tr><td>Why not call a quantum computer?</td><td>Dispatch must work offline and answer in well under a second. A cloud quantum service would break both.</td></tr>
+      <tr><td>Why not a server?</td><td>It works offline, costs nothing per month, keeps each shop's data on its own phone, and avoids network round trips. The phone has more computing power than the problem needs.</td></tr>
+      <tr><td>How accurate is Hinglish voice?</td><td>Give the measured word error rate and line accuracy from our test set. Matching is restricted to the catalogue, and low-confidence lines go to a one-tap confirm.</td></tr>
+      <tr><td>Do you handle money? What about RBI?</td><td>No. We record IOUs and open the shop's own UPI app. KiranaQ is not a payment system.</td></tr>
+      <tr><td>What if the hub phone dies?</td><td>State is replicated to every shop phone, and the next phone takes over within about 15 seconds. Demonstrate it live.</td></tr>
+      <tr><td>Why would customers switch?</td><td>They don't have to switch. They keep messaging their kirana the way they do today, and now the whole basket arrives in under 10 minutes.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Demo-day fallbacks</h2>
+  <ul class="small">
+    <li><b>The mesh flakes in a crowded venue:</b> fall back to a local Wi-Fi hotspot, then to the loopback simulator on the iQOO 16.</li>
+    <li><b>The LLM is slow when it first loads:</b> keep it warm before going on stage, and make sure the text fast path can carry the demo by itself.</li>
+    <li><b>Venue noise affects speech recognition:</b> use a pre-recorded voice note from the test set, played through the share sheet.</li>
+    <li><b>Everything fails:</b> play a 60-second screen recording of the full loop captured that morning on the iQOO 16.</li>
+  </ul>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="section">
+  <div class="eyebrow">Appendix</div>
+  <h1>Tech stack, maths and sources</h1>
+
+  <h2>A.1 Tech stack</h2>
+  <table>
+    <thead><tr><th style="width:20%">Layer</th><th>Technology</th></tr></thead>
+    <tbody>
+      <tr><td>App</td><td>Kotlin, Jetpack Compose, coroutines, Room with SQLCipher, WorkManager</td></tr>
+      <tr><td>Speech to text</td><td>AI4Bharat IndicConformer (through sherpa-onnx) or Whisper-small or a distilled variant (whisper.cpp); chosen by measured word error rate</td></tr>
+      <tr><td>LLM and agent</td><td>Gemma 3n E2B (or a newer small Gemma) through LiteRT-LM on GPU or NPU; JSON-schema prompting; function calling</td></tr>
+      <tr><td>Embeddings</td><td>EmbeddingGemma on-device; cosine search over the catalogue plus an alias table</td></tr>
+      <tr><td>Vision</td><td>ML Kit barcode scanning (on-device); Camera2 burst for proofs</td></tr>
+      <tr><td>Dispatch engine</td><td>C++17 header, no dependencies (<code>solver/kiranaq_solver.hpp</code>): trip generator, QUBO, ballistic Simulated Bifurcation, exact search, annealing. Next: compile for Android with the NDK; Vulkan version is P1</td></tr>
+      <tr><td>Mesh</td><td>Google Nearby Connections in P2P_CLUSTER mode</td></tr>
+      <tr><td>Trust</td><td>Android Keystore with StrongBox, ECDSA P-256 signing, key attestation, hash-chained co-signed ledger</td></tr>
+      <tr><td>Maps</td><td>MapLibre Native with offline OpenStreetMap tiles (ODbL attribution); Dijkstra on the device for the distance table</td></tr>
+      <tr><td>Settlement</td><td>UPI intent links (<code>upi://pay</code>) to the shop's own UPI app</td></tr>
+    </tbody>
+  </table>
+
+  <h2>A.2 Converting the QUBO to spins</h2>
+  <p>With binary z ∈ {0,1}<sup>N</sup>, we minimise E(z) = zᵀQz with Q symmetric (linear terms on the diagonal). Substituting z = (1+s)/2 with s ∈ {−1,+1}<sup>N</sup> gives E = ¼ sᵀQs + ½ (Q1)ᵀs + constant. Matching the Ising form H = −½ sᵀJs − hᵀs gives <b>J = −Q/2 with the diagonal set to zero</b> (since s<sub>i</sub>² = 1, the diagonal becomes a constant) and <b>h = −Q1/2</b>. The engine runs the same dynamics directly on z, with a0 = 1, dt = 0.24 and 300 steps (100 above 16 orders, where the polish step does the rest), and for each copy a coupling c0 drawn from 0.30 to 0.49 and a penalty A from 0.57 to 0.67. These penalties are softer than the guaranteed value above 1 because they search better. The rule check in step 4 then removes any clash.</p>
+
+  <h2>A.3 Reproducing the benchmark</h2>
+  <p>In <code>solver/</code>, run <code>g++ -O3 -march=x86-64-v2 -ffast-math -std=c++17 bench.cpp -o bench</code> and then <code>./bench</code>. It takes about 5 minutes, checks itself against brute force, and writes <code>results.json</code> and <code>demo_qubo.json</code>. The lanes are synthetic: shops within 130 m, customers 150 to 500 m away, bikes at 250 m a minute, one minute per pickup and per drop.</p>
+
+  <h2>A.4 Sources</h2>
+  <ul class="small">
+    <li>iQOO Builders Cup site and Terms (Reskilll), iqoobuilderscup.reskilll.com: tracks, timeline, scoring, HackTracker, device and conduct rules. Terms last updated 10 Dec 2026.</li>
+    <li>iQOO 16 launch coverage (China, Sept 2026): Beebom, FoneArena, Android Central and Notebookcheck. Snapdragon 8 Elite Extreme Gen 6, 8,400 mAh battery, 2K display at 165 Hz. India specs are not confirmed.</li>
+    <li>Kirana share of about 91% of grocery (Redseer 2025) and quick commerce at about $13 billion in gross sales in FY26: industry analysis summarised in press coverage, 2025–26.</li>
+    <li>FRAI white paper: 15 to 20 lakh micro-retail outlets at risk by 2030–31 (Business Today, Trak.in). AICPDF's claim of about 2 lakh closures (Business Standard, Outlook Business). These are industry-body claims that have not been independently verified.</li>
+    <li>H. Goto et al., "High-performance combinatorial optimization based on classical mechanics", <i>Science Advances</i> 7, eabe7953 (2021): ballistic and discrete Simulated Bifurcation.</li>
+    <li>Google AI Edge: the LiteRT-LM and Gemma 3n developer guides, and EmbeddingGemma. Android documentation for Nearby Connections, Keystore and key attestation. ML Kit barcode scanning.</li>
+    <li>AI4Bharat IndicConformer; OpenAI Whisper; whisper.cpp; sherpa-onnx.</li>
+  </ul>
+  <p class="small muted" style="margin-top:6mm">Prepared for the team's own use. Recheck figures marked as targets or claims before presenting them. Do not use iQOO or vivo logos or device images in submissions without permission.</p>
+</section>
+
+</body>
+</html>

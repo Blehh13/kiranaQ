@@ -1,0 +1,11 @@
+"use client";
+import { InviteButton } from "@/components/invite";
+import { NeedLane } from "@/components/shell";
+import { Badge, Button, Card, Confirm, Empty, Load, PageHead, Table } from "@/components/ui";
+import { useAct, useApi, useSession } from "@/lib/client";
+import { ago, mins, pct } from "@/lib/format";
+function Body() {
+  const { lane } = useSession(), q = useApi("lanes.get", { id: lane!.id }, { every: 20_000 }), stats = useApi("analytics.breakdown", { query: { laneId: lane!.id, days: 7 } }), rm = useAct("lanes.removeMember", { done: "Removed from the lane" });
+  return <Load q={q} rows={6}>{(l) => <><PageHead title="Riders" sub="Riders choose when they are on duty. Their location is shared only during a trip.">{l.isAdmin && <InviteButton laneId={l.id} role="rider" label="Invite a rider" />}</PageHead><Card><Table rows={l.riders} rowKey={(r) => r.id} empty={<Empty title="No riders yet">{l.isAdmin ? "Invite one with a QR code. One rider can serve the whole lane." : "The lane admin can invite riders."}</Empty>} cols={[{ head: "Rider", main: true, cell: (r) => <><span className="font-medium">{r.name}</span><span className="ml-2 text-muted">{r.vehicle}</span></> }, { head: "Now", cell: (r) => (r.busy ? <Badge tone="accent">On a trip{r.freeInMin ? `, free in ${mins(r.freeInMin)}` : ""}</Badge> : r.available ? <Badge tone="outline">Ready</Badge> : <Badge>Off duty</Badge>) }, { head: "Location", hideSm: true, cell: (r) => <span className="text-muted">{r.locationAt ? `Updated ${ago(r.locationAt)}` : "Not shared"}</span> }, { head: "On time, 7 days", right: true, cell: (r) => pct(stats.data?.riders.find((x) => x.name === r.name)?.onTimePct) }, { head: "Trips finished", right: true, cell: (r) => r.completedTrips }, ...(l.isAdmin ? [{ head: "Manage", cell: (r: (typeof l.riders)[number]) => <Confirm title={`Remove ${r.name}?`} action="Remove from the lane" body="They stop getting trips here. Their past deliveries and proofs are kept." onConfirm={() => rm.mutateAsync({ id: l.id, body: { riderId: r.id } })} trigger={(open) => <Button size="sm" variant="ghost" onClick={open}>Remove</Button>} /> }] : [])]} /></Card></>}</Load>;
+}
+export default function Page() { return <NeedLane><Body /></NeedLane>; }

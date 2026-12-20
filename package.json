@@ -1,0 +1,42 @@
+{
+  "name": "kiranaq",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.3",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @kiranaq/web dev",
+    "dev:mobile": "pnpm --filter @kiranaq/mobile start",
+    "build": "pnpm --filter @kiranaq/web build",
+    "start": "pnpm --filter @kiranaq/web start",
+    "typecheck": "pnpm -r --workspace-concurrency=4 typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:pg": "vitest run --config vitest.pg.config.ts",
+    "test:e2e": "pnpm --filter @kiranaq/web test:e2e",
+    "db:generate": "pnpm --filter @kiranaq/database generate",
+    "db:migrate": "pnpm --filter @kiranaq/database migrate",
+    "db:seed": "pnpm --filter @kiranaq/core seed",
+    "bench": "pnpm --filter @kiranaq/dispatch-engine bench",
+    "worker": "pnpm --filter @kiranaq/background-workers start",
+    "docs:api": "pnpm --filter @kiranaq/api-client docs",
+    "admin": "pnpm --filter @kiranaq/core admin",
+    "load:offline": "tsx packages/sync-engine/scripts/load.ts",
+    "load:server": "tsx packages/core/scripts/load.ts",
+    "measure": "pnpm --filter @kiranaq/web measure",
+    "icons": "node apps/mobile/scripts/icons.mjs",
+    "check": "pnpm typecheck && pnpm lint && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.5.3",
+    "tsx": "^4.20.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2",
+    "embedded-postgres": "17.12.0-beta.19"
+  }
+}

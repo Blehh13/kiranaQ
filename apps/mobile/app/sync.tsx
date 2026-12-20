@@ -1,0 +1,18 @@
+import { Crown, Radio, Store, Bike, User } from "@/components/icons";
+import { View } from "react-native";
+import { Button, Empty, List, Metric, Metrics, Note, Row, Screen, Section, T } from "@/components/ui";
+import { useApp, useDo } from "@/lib/app";
+import { describe } from "@/lib/core";
+import { ago, dayTime, plural } from "@/lib/format";
+const ICON = { shop: Store, rider: Bike, customer: User } as Record<string, typeof Store>;
+/** What this phone holds that the server does not, and what the lane is doing without internet. */
+export default function Sync() {
+  const { core, online, syncing, lastSync, queued, refused, waiting, lane, radio, radioAvailable } = useApp(), drop = useDo((id: string) => core.dismiss(id)), go = useDo(() => core.sync());
+  return <Screen title="Sync" sub={lastSync ? `Last in step with the server ${ago(lastSync)}` : "Not in step with the server yet"} back>
+    <Metrics><Metric label="Internet" value={online ? "Connected" : "None"} /><Metric label="Waiting to send" value={queued.length + (lane?.unsent ?? 0)} /></Metrics>
+    {refused.length > 0 && <Section title="Could not be applied"><Note strong>These were made while something else changed. Nothing was overwritten. Check each one, do it again if it is still needed, and then clear it.</Note><List>{refused.map((r, i) => <Row key={r.id} first={!i} title={r.what} sub={`${r.message} Made ${dayTime(r.at)}.`} right={<Button small look="outline" onPress={() => drop.mutate(r.id)}>Clear</Button>} />)}</List></Section>}
+    <Section title="On this phone">{queued.length ? <List>{queued.map((q, i) => <Row key={q.eventId} first={!i} title={describe(q.command)} sub={`Made ${dayTime(q.occurredAt)}`} />)}</List> : <T muted>Every change from this phone has reached the server.</T>}<View style={{ height: 12 }} /><Button look="outline" busy={syncing} onPress={() => go.mutate()}>Sync now</Button></Section>
+    <Section title="The lane without internet">{lane ? <><Metrics><Metric label="Keeping the lane going" value={lane.iAmHub ? "This phone" : (lane.hub ?? "Nobody yet")} note={lane.hub ? undefined : `${lane.shopsNear} of ${lane.shopsNeeded} shops in range`} /><Metric label="Shops in range" value={`${lane.shopsNear} of ${lane.shops}`} note={`At least ${lane.shopsNeeded} must agree`} /><Metric label="Trips and orders open" value={lane.openWork} />{lane.plan && <Metric label="Last plan on this phone" value={`${Math.round(lane.plan.ms)} ms`} note={`${plural(lane.plan.orders, "order")}, ${plural(lane.plan.trips, "trip")}${lane.plan.proven ? ", best possible" : ""}`} />}</Metrics>
+      <View style={{ height: 12 }} />{lane.near.length ? <List>{lane.near.map((n, i) => <Row key={n.name + i} first={!i} icon={n.name === lane.hub ? Crown : (ICON[n.kind] ?? User)} title={n.name} sub={n.name === lane.hub ? "Hub" : n.kind === "shop" ? "Shop" : n.kind === "rider" ? "Rider" : "Customer"} />)}</List> : <Empty title="No phone in range yet">Keep Bluetooth and Wi-Fi switched on. Stay within about a shop or two of your neighbours.</Empty>}{lane.error && <Note strong>{lane.error}</Note>}{waiting.map((w) => <Note key={w}>{w}</Note>)}{lane.shops === 2 && <Note>With two shops, both must be in range. With three or more, the lane keeps going when one is missing.</Note>}</>
+      : <Note icon={Radio}>{!radioAvailable ? "This phone or preview has no nearby radio. It still saves your work and sends it later." : radio === "off" ? "The nearby radio is off. You can turn it on in Settings." : "Resting. It starts when the internet goes away, and stops when everything is saved to the server."}</Note>}</Section></Screen>;
+}

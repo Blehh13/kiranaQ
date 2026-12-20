@@ -1,0 +1,25 @@
+import { router, useLocalSearchParams } from "expo-router";
+import { QrCode } from "@/components/icons";
+import { useEffect, useState } from "react";
+import { View } from "react-native";
+import { Button, Empty, Field, Input, List, Load, Note, Row, Screen, Section, Sheet, T } from "@/components/ui";
+import { useApi, useApp, useDo } from "@/lib/app";
+import { metres, plural } from "@/lib/format";
+import { whereAmI } from "@/lib/capture";
+/** Shops and riders join by invitation. Customers can pick a lane near them. A shop can also start a lane. */
+export default function Join() {
+  const { core, mode, me, shopId, laneId, online } = useApp(), p = useLocalSearchParams<{ code?: string }>(), [code, setCode] = useState(""), [found, setFound] = useState<{ laneName: string; area: string; role: string } | null>(null), [at, setAt] = useState<{ lat: number; lng: number } | null>(null), [starting, setStarting] = useState(false), [name, setName] = useState(""), [area, setArea] = useState(""), [city, setCity] = useState("Bengaluru");
+  const check = useDo((c: string) => core.call("lanes.previewInvite", { query: { code: c } }), { then: setFound }), home = () => router.replace("/"), near = useApi("lanes.nearby", { query: at ?? {} }, { enabled: mode === "customer" && online });
+  const join = useDo(async () => core.adopt(await core.call("lanes.join", { body: { code, shopId: mode === "shop" ? (shopId ?? undefined) : undefined } })), { done: "You are in the lane", then: home }), order = useDo(async (id: string) => core.adopt(await core.call("lanes.joinAsCustomer", { id }), id), { then: home });
+  const create = useDo(async () => { const l = await core.call("lanes.create", { body: { name: name.trim(), area: area.trim(), city: city.trim(), shopId: shopId! } }); await core.adopt(await core.call("auth.me"), l.id); }, { done: "Your lane is ready. Invite your neighbours next.", then: home });
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only when the listed values change
+  useEffect(() => { if (p.code) { setCode(p.code); check.mutate(p.code); } }, [p.code]); // a scanned code arrives as a parameter
+  useEffect(() => { if (mode === "customer") void whereAmI().then((x) => { if (x) setAt({ lat: x.latitude, lng: x.longitude }); }); }, [mode]);
+  return <Screen title={mode === "customer" ? "Choose your lane" : "Join a lane"} back={!!laneId} refresh={false} sub={mode === "customer" ? "You can order from any lane near you." : "Ask a shop on the lane for its invitation code."}>
+    {mode === "customer" ? <Load q={near}>{(ls) => !ls.length ? <Empty title="No lane near you yet">Ask your kirana to start one, or scan an invitation.</Empty> : <List>{ls.map((l, i) => <Row key={l.id} first={!i} title={l.name} sub={`${l.area}, ${plural(l.shops, "shop")}${l.distanceM == null ? "" : `, ${metres(l.distanceM)} away`}`} onPress={() => order.mutate(l.id)} />)}</List>}</Load> : null}
+    <Section title={mode === "customer" ? "Have an invitation?" : "Invitation"}><Button look={mode === "customer" ? "outline" : "accent"} icon={QrCode} onPress={() => router.push("/scan?for=invite")}>Scan the QR code</Button><View style={{ height: 16 }} /><Field label="Or paste the code"><Input label="Invitation code" value={code} onChangeText={setCode} autoCapitalize="none" autoCorrect={false} /></Field><Button look="outline" small busy={check.isPending} disabled={code.trim().length < 8} onPress={() => check.mutate(code.trim())}>Check the code</Button></Section>
+    {mode === "shop" && shopId && <Section title="First on your street?"><T muted>Start a lane with your shop as its hub, then invite the shops next door.</T><View style={{ height: 12 }} /><Button look="outline" onPress={() => setStarting(true)}>Start a lane</Button></Section>}
+    {me && me.lanes.length > 0 && <Note>You are already in {me.lanes.map((l) => l.name).join(", ")}. Switch lanes in Settings.</Note>}
+    <Sheet open={!!found} onClose={() => setFound(null)} title={found ? `Join ${found.laneName}?` : ""} sub={found?.area} foot={<Button look="accent" busy={join.isPending} onPress={() => join.mutate()}>Join as a {found?.role ?? "member"}</Button>}><T>{mode === "shop" ? "Neighbours will see your shop's name, place and opening hours. They never see your full stock, your sales or your customers." : "The shops on this lane will see your name and when you are on duty."}</T></Sheet>
+    <Sheet open={starting} onClose={() => setStarting(false)} title="Start a lane" foot={<Button look="accent" busy={create.isPending} disabled={name.trim().length < 3 || area.trim().length < 2 || city.trim().length < 2} onPress={() => create.mutate()}>Start the lane</Button>}><Field label="Lane name"><Input label="Lane name" value={name} onChangeText={setName} placeholder="8th Cross lane" maxLength={80} /></Field><Field label="Area"><Input label="Area" value={area} onChangeText={setArea} placeholder="Malleshwaram" maxLength={80} /></Field><Field label="City"><Input label="City" value={city} onChangeText={setCity} maxLength={80} /></Field></Sheet></Screen>;
+}

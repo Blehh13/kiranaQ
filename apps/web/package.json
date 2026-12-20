@@ -1,0 +1,13 @@
+{
+  "name": "@kiranaq/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node scripts/map-worker.mjs && next dev --port 3000", "build": "node scripts/map-worker.mjs && next build", "start": "next start", "typecheck": "next typegen && tsc --noEmit", "test:e2e": "playwright test", "measure": "tsx scripts/measure.mts" },
+  "dependencies": {
+    "@kiranaq/ai-core": "workspace:*", "@kiranaq/api-client": "workspace:*", "@kiranaq/core": "workspace:*", "@kiranaq/design-system": "workspace:*", "@kiranaq/dispatch-engine": "workspace:*", "@kiranaq/ledger": "workspace:*", "@kiranaq/shared": "workspace:*",
+    "@electric-sql/pglite": "catalog:", "pg": "^8.23.1", "ioredis": "^5.8.0",
+    "@hookform/resolvers": "^7.0.24", "@tanstack/react-query": "catalog:", "framer-motion": "^15.0.3", "geist": "^1.10.0", "lucide-react": "^1.94.0", "maplibre-gl": "^6.23.0", "next": "16.5.3", "next-themes": "^0.4.6", "qrcode": "^1.5.4", "radix-ui": "^1.9.1", "react": "catalog:", "react-dom": "catalog:", "react-hook-form": "^7.94.0", "react-is": "19.3.0", "recharts": "^3.11.3", "sonner": "^2.0.8", "zod": "catalog:"
+  },
+  "devDependencies": { "@playwright/test": "^1.66.1", "@tailwindcss/postcss": "^4.3.5", "@types/pg": "^8.15.0", "@types/qrcode": "^1.5.5", "@types/react": "catalog:", "@types/react-dom": "catalog:", "tailwindcss": "^4.3.5", "typescript": "6.0.3" }
+}

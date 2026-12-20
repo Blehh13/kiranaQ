@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-20T13:39:23.673Z",
+  "machine": "AMD Ryzen 9 8940HX with Radeon Graphics, win32, Node v24.14.0",
+  "database": "pglite",
+  "note": "Server and client on the same computer. API times include no network. Pages: Chrome with a 4x slower processor and simulated Fast 4G, empty cache, median of 7.",
+  "databasePingMs": {
+    "p50": 0.1,
+    "p95": 0.3
+  },
+  "apiMs": {
+    "who am I": {
+      "p50": 4.2,
+      "p95": 5.1
+    },
+    "shop home": {
+      "p50": 8.9,
+      "p95": 14.4
+    },
+    "inventory": {
+      "p50": 6.2,
+      "p95": 11
+    },
+    "storefront": {
+      "p50": 7.9,
+      "p95": 8.5
+    },
+    "orders list": {
+      "p50": 4.3,
+      "p95": 8.7
+    },
+    "one order": {
+      "p50": 8.3,
+      "p95": 9.5
+    },
+    "analytics": {
+      "p50": 8,
+      "p95": 9.3
+    },
+    "read an order, including the request": {
+      "p50": 18.5,
+      "p95": 21.3
+    },
+    "phone sync: fetch everything": {
+      "p50": 32.4,
+      "p95": 45.2
+    },
+    "phone sync: send 10 stock changes": {
+      "p50": 49,
+      "p95": 60.1
+    }
+  },
+  "pages": {
+    "sign in": {
+      "firstPaintMs": 560,
+      "largestPaintMs": 560,
+      "loadMs": 954,
+      "kilobytes": 548
+    },
+    "demo": {
+      "firstPaintMs": 644,
+      "largestPaintMs": 644,
+      "loadMs": 967,
+      "kilobytes": 519
+    },
+    "shop home": {
+      "firstPaintMs": 644,
+      "largestPaintMs": 644,
+      "loadMs": 1203,
+      "kilobytes": 646
+    },
+    "inventory": {
+      "firstPaintMs": 580,
+      "largestPaintMs": 580,
+      "loadMs": 1097,
+      "kilobytes": 493
+    },
+    "dispatch": {
+      "firstPaintMs": 636,
+      "largestPaintMs": 636,
+      "loadMs": 1116,
+      "kilobytes": 506
+    }
+  }
+}

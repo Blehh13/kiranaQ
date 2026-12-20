@@ -1,0 +1,21 @@
+packages:
+  - apps/*
+  - packages/*
+  - services/*
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - unrs-resolver
+  - "@embedded-postgres/windows-x64"
+catalog:
+  zod: ^4.6.7
+  react: 19.3.0
+  react-dom: 19.3.0
+  "@types/react": ^19.1.1
+  "@types/react-dom": ^19.1.1
+  "@noble/curves": ^2.5.1
+  "@noble/hashes": ^2.0.1
+  drizzle-orm: ^0.45.4
+  "@electric-sql/pglite": ^0.6.3
+  "@tanstack/react-query": ^5.108.9

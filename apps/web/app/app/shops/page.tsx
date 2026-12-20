@@ -1,0 +1,12 @@
+"use client";
+import { BadgeCheck, Cloud, CloudOff } from "lucide-react";
+import { InviteButton } from "@/components/invite";
+import { ScanButton } from "@/components/qr";
+import { NeedLane } from "@/components/shell";
+import { Badge, Button, Card, Confirm, Empty, Load, PageHead, Table } from "@/components/ui";
+import { useAct, useApi, useSession } from "@/lib/client";
+function Body() {
+  const { lane } = useSession(), q = useApi("lanes.get", { id: lane!.id }), rm = useAct("lanes.removeMember", { done: "Removed from the lane" }), add = useAct("lanes.addShopByQr", { done: "The shop has joined your lane" });
+  return <Load q={q} rows={6}>{(l) => <><PageHead title="Shops" sub="Who is in the lane and whether they are open. No one's stock, sales or customers are shown here, to anyone.">{l.isAdmin && <><ScanButton formats={["qr_code"]} label="Scan a shop's QR" title="Scan a shop's QR" placeholder="Shop code, starting KQ1" onCode={(code) => add.mutate({ id: l.id, body: { code } })} /><InviteButton laneId={l.id} role="shopkeeper" label="Invite a shop" /></>}</PageHead><Card><Table rows={l.shops} rowKey={(s) => s.id} empty={<Empty title="No shops yet" />} cols={[{ head: "Shop", main: true, cell: (s) => <span className="inline-flex flex-wrap items-center gap-2"><span className="font-medium">{s.name}</span>{s.verification === "verified" && <BadgeCheck className="size-4" aria-label="Verified" />}{s.isHub && <Badge tone="outline">Hub</Badge>}</span> }, { head: "Address", cell: (s) => <span className="text-muted">{s.address}</span> }, { head: "Open", cell: (s) => (s.open ? <Badge tone="accent">Open</Badge> : <Badge>Closed</Badge>) }, { head: "Phone", hideSm: true, cell: (s) => <span className="inline-flex items-center gap-1.5 text-muted">{s.online ? <><Cloud className="size-4" aria-hidden />Connected</> : <><CloudOff className="size-4" aria-hidden />Not seen lately</>}</span> }, ...(l.isAdmin ? [{ head: "Manage", cell: (s: (typeof l.shops)[number]) => s.isHub ? null : <Confirm title={`Remove ${s.name}?`} action="Remove from the lane" body="The lane stops asking this shop for stock. Signed ledger entries stay, and what is owed is still owed." onConfirm={() => rm.mutateAsync({ id: l.id, body: { shopId: s.id } })} trigger={(open) => <Button size="sm" variant="ghost" onClick={open}>Remove</Button>} /> }] : [])]} /></Card></>}</Load>;
+}
+export default function Page() { return <NeedLane><Body /></NeedLane>; }

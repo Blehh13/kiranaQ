@@ -1,0 +1,31 @@
+{
+  "name": "@kiranaq/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "seed": "tsx scripts/seed.ts",
+    "admin": "tsx scripts/admin.ts"
+  },
+  "dependencies": {
+    "@kiranaq/shared": "workspace:*",
+    "@kiranaq/database": "workspace:*",
+    "@kiranaq/dispatch-engine": "workspace:*",
+    "@kiranaq/ai-core": "workspace:*",
+    "@kiranaq/ledger": "workspace:*",
+    "@kiranaq/api-client": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "zod": "catalog:",
+    "aws4fetch": "^1.0.20",
+    "ioredis": "^5.8.0",
+    "@kiranaq/sync-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "pg": "^8.23.1",
+    "@types/pg": "^8.15.0"
+  }
+}

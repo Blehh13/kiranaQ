@@ -1,0 +1,22 @@
+import { PackageCheck } from "@/components/icons";
+import { useState } from "react";
+import { Pressable, View } from "react-native";
+import { Where } from "@/components/bits";
+import { Badge, Button, Card, confirm, Empty, Line, List, Load, Note, Row, Screen, Segmented, T, tap } from "@/components/ui";
+import { useApi, useApp, useDo } from "@/lib/app";
+import { plural, qty, time, until } from "@/lib/format";
+import { useTheme } from "@/lib/theme";
+import type { Pick } from "@/lib/types";
+/** Pick lists, and confirming that the stock is really on the shelf before a rider comes for it. */
+export default function Pack() {
+  const { data, shopId, online } = useApp(), [tab, setTab] = useState<"todo" | "asked">("todo"), lists = (data?.pickLists ?? []).filter((p) => !p.collected), asked = useApi("shops.offers", { id: shopId! }, { enabled: online && tab === "asked" });
+  return <Screen title="Pack" sub="Tick each item as you put it in the bag." tabs><View style={{ marginBottom: 14 }}><Segmented label="What to show" value={tab} onChange={setTab} options={[{ id: "todo", label: "Pick lists" }, { id: "asked", label: "What the lane asked" }]} /></View>
+    {tab === "todo" ? (lists.length ? <View style={{ gap: 14 }}>{lists.map((p) => <PackCard key={p.assignmentId} p={p} />)}</View> : <Empty title="Nothing to pack">When a rider is sent to your shop, the list appears here.</Empty>)
+      : <><Note>The lane asks how much of an item you can spare for one order. Your answer never goes above what was asked, so neighbours cannot learn your stock.</Note><Load q={asked}>{(os) => (os.length ? <List>{os.map((o, i) => <Row key={o.id} first={!i} title={time(o.createdAt)} sub={o.items.map((x) => `${x.name}: asked ${qty(x.askedMilli, x.unit)}, ${x.offeredMilli ? `offered ${qty(x.offeredMilli, x.unit)}` : "none offered"}`).join("\n")} />)}</List> : <Empty title="The lane has not asked you for anything yet" />)}</Load></>}</Screen>;
+}
+function PackCard({ p }: { p: Pick }) {
+  const { c } = useTheme(), { core } = useApp(), [done, setDone] = useState<string[]>([]), pack = useDo(() => core.pack(p), { done: "Packed. The rider can collect it." }), no = useDo((l: Pick["lines"][number]) => core.cannotSupply(p, l.orderItemId, l.name), { done: "The lane is finding another shop for it" }), all = p.lines.every((l) => done.includes(l.orderItemId));
+  return <Card pad={false}><View style={{ padding: 16, flexDirection: "row", justifyContent: "space-between", gap: 8 }}><View style={{ flex: 1 }}><T weight="semi">{p.riderName}</T><T size="small" muted>{p.status === "started" ? "On the way" : "Assigned"}, expected {until(p.pickupAt)}</T></View><View style={{ gap: 4, alignItems: "flex-end" }}>{p.packed ? <Badge tone="solid" icon={PackageCheck}>Packed</Badge> : <Badge tone="accent">{plural(p.lines.length, "item")}</Badge>}<Where source={p.source} /></View></View><Line />
+    {p.lines.map((l) => { const on = p.packed || done.includes(l.orderItemId); return <Pressable key={l.orderItemId} accessibilityRole="checkbox" accessibilityState={{ checked: on, disabled: p.packed }} accessibilityLabel={`${qty(l.qtyMilli, l.unit)} ${l.name} for ${l.orderCode}`} disabled={p.packed} onPress={() => { tap(); setDone(on ? done.filter((x) => x !== l.orderItemId) : [...done, l.orderItemId]); }} onLongPress={() => void confirm(`No ${l.name}?`, "Tell the lane you do not have it. Another shop will be asked, and the trip is planned again.", "I do not have it").then((y) => { if (y) no.mutate(l); })} style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 16, minHeight: 60 }}><View style={{ width: 26, height: 26, borderRadius: 6, borderWidth: 2, borderColor: c.ink, backgroundColor: on ? c.accent : "transparent", alignItems: "center", justifyContent: "center" }}>{on && <PackageCheck size={16} color={c.onAccent} />}</View><View style={{ flex: 1 }}><T weight="medium">{l.name}{l.size ? `, ${l.size}` : ""}</T><T size="small" muted>For {l.orderCode}</T></View><T size="h3">{qty(l.qtyMilli, l.unit)}</T></Pressable>; })}
+    {!p.packed && <View style={{ padding: 16, gap: 8 }}><Button look="accent" disabled={!all} busy={pack.isPending} onPress={() => pack.mutate()}>{all ? "Packed" : `Tick ${plural(p.lines.length - done.length, "more item")}`}</Button>{p.status === "assigned" && p.lines.length > 0 && <T size="tiny" muted center>Something missing? Press and hold that item.</T>}</View>}</Card>;
+}

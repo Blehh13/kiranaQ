@@ -1,0 +1,4 @@
+import type { View } from "@kiranaq/api-client";
+export type Order = View<"OrderView">; export type OrderRow = View<"OrderSummary">; export type Lane = View<"LaneView">; export type Trip = View<"AssignmentView">; export type Stop = View<"StopView">; export type Plan = View<"PlanView">;
+export type Item = View<"InventoryItem">; export type Product = View<"ProductView">; export type StoreItem = View<"StoreProduct">; export type Parsed = View<"ParsedOrderView">; export type Entry = View<"LedgerEntryView">; export type Settlement = View<"SettlementView">; export type Intent = View<"PaymentIntentView">;
+export type Strategy = View<"StrategyView">; export type Bench = View<"BenchmarkView">; export type Msg = View<"MessageView">; export type Demo = View<"DemoState">; export type Shop = View<"ShopView">; export type Proof = View<"ProofView">;

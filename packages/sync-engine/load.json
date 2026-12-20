@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-20T13:19:27.961Z",
+  "machine": "AMD Ryzen 9 8940HX with Radeon Graphics, win32 x64, Node v24.14.0",
+  "note": "Phones, radio and clock are simulated. Signatures and the planner are real.",
+  "rows": [
+    {
+      "case": "15 orders, 5 riders",
+      "runs": 5,
+      "orders": 75,
+      "delivered": 75,
+      "shortOfStock": 0,
+      "unexplained": 0,
+      "brokenPromises": 0,
+      "laneSecondsToPlanP50": 3.5,
+      "laneSecondsToPlanP95": 23.2,
+      "solverMsP95": 98.4,
+      "takeoverSecondsMax": null,
+      "realSecondsPerRun": 3.2
+    },
+    {
+      "case": "30 orders, 8 riders",
+      "runs": 5,
+      "orders": 150,
+      "delivered": 150,
+      "shortOfStock": 0,
+      "unexplained": 0,
+      "brokenPromises": 0,
+      "laneSecondsToPlanP50": 5,
+      "laneSecondsToPlanP95": 24.2,
+      "solverMsP95": 101.8,
+      "takeoverSecondsMax": null,
+      "realSecondsPerRun": 7
+    },
+    {
+      "case": "15 orders, 5 riders, scarce stock",
+      "runs": 5,
+      "orders": 75,
+      "delivered": 66,
+      "shortOfStock": 9,
+      "unexplained": 0,
+      "brokenPromises": 0,
+      "laneSecondsToPlanP50": 3.8,
+      "laneSecondsToPlanP95": 23.8,
+      "solverMsP95": 116.4,
+      "takeoverSecondsMax": null,
+      "realSecondsPerRun": 7.1
+    },
+    {
+      "case": "15 orders, 5 riders, the hub dies, 10% loss",
+      "runs": 5,
+      "orders": 75,
+      "delivered": 75,
+      "shortOfStock": 0,
+      "unexplained": 0,
+      "brokenPromises": 0,
+      "laneSecondsToPlanP50": 13.2,
+      "laneSecondsToPlanP95": 36.3,
+      "solverMsP95": 71,
+      "takeoverSecondsMax": 12,
+      "realSecondsPerRun": 3.5
+    }
+  ]
+}
