@@ -26,6 +26,7 @@
     "admin": "pnpm --filter @kiranaq/core admin",
     "load:offline": "tsx packages/sync-engine/scripts/load.ts",
     "load:server": "tsx packages/core/scripts/load.ts",
+    "record:tour": "tsx packages/core/scripts/record-tour.ts",
     "measure": "pnpm --filter @kiranaq/web measure",
     "icons": "node apps/mobile/scripts/icons.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm test"

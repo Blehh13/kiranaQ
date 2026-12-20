@@ -38,8 +38,8 @@ export function navFor(has: (r: string) => boolean): { title: string | null; ite
 }
 export const homeFor = (has: (r: string) => boolean) => (has("shopkeeper") || has("lane_admin") ? "/app/overview" : has("rider") ? "/app/rider" : has("customer") ? "/app/store" : "/app/admin");
 
-function NavLinks({ onGo }: { onGo?: () => void }) {
-  const path = usePathname(), { has } = useSession();
+export function NavLinks({ onGo, at }: { onGo?: () => void; at?: string }) {
+  const here = usePathname(), path = at ?? here, { has } = useSession();
   return <nav aria-label="Main" className="space-y-5">{navFor(has).map((g, i) => <div key={g.title ?? i}>{g.title && <p className="mb-1 px-3 text-xs font-medium text-faint">{g.title}</p>}<ul>{g.items.map((it) => { const on = path === it.href || path.startsWith(`${it.href}/`); return <li key={it.href}><Link href={it.href} onClick={onGo} aria-current={on ? "page" : undefined} className={cx("relative flex h-10 items-center gap-3 rounded-control px-3 text-[0.9375rem]", on ? "bg-sunken font-medium text-ink before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-accent" : "text-muted hover:text-ink")}><it.icon className="size-[1.125rem]" aria-hidden />{it.label}</Link></li>; })}</ul></div>)}</nav>;
 }
 

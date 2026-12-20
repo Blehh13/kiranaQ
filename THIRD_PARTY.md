@@ -27,6 +27,7 @@ No on-device language model is chosen or included. The order parser and the disp
 |---|---|
 | Ballistic Simulated Bifurcation | Goto et al., "High-performance combinatorial optimization based on classical mechanics", Science Advances, 2021. A classical algorithm. Our own implementation |
 | Raft consensus, with pre-vote and leader leases | Ongaro and Ousterhout, "In Search of an Understandable Consensus Algorithm", 2014, and Ongaro's thesis. Our own implementation |
+| Guided tour at /tryme | The way it moves through a screen (spotlight, note placement, steps in the address) is adapted from MastryHub's own /tryme. The scripts, screens and design are KiranaQ's |
 
 ## Server and web
 

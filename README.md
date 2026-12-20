@@ -27,6 +27,8 @@ pnpm dev
 
 Open http://localhost:3000/demo and press start. It builds a sandbox lane in Malleshwaram, Bengaluru, and walks one order through all fourteen steps. The people and shops are invented, and everything a demo signs or pays is marked as simulated.
 
+http://localhost:3000/tryme is a guided tour for people who only want to look. It shows the real screens as a shopkeeper, a customer or a rider, answered from a recorded evening, so it needs no account and no database. If a screen starts to need new data, run `pnpm record:tour`.
+
 To get accounts you can sign in with, stop the server and run `pnpm db:seed`. It prints the sign-ins and their password. Stop the server first, because the embedded database allows one process at a time.
 
 To run the Android app, see [docs/MOBILE.md](docs/MOBILE.md). To put KiranaQ online, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
@@ -46,6 +48,7 @@ To run the Android app, see [docs/MOBILE.md](docs/MOBILE.md). To put KiranaQ onl
 | `pnpm bench` | Dispatch benchmark |
 | `pnpm worker` | Background jobs as a separate process |
 | `pnpm db:migrate`, `pnpm db:seed` | Update the database, add demo data |
+| `pnpm record:tour` | Record the sample data for /tryme again |
 | `pnpm admin you@example.com` | Make an existing account a platform admin |
 | `pnpm docs:api` | Regenerate docs/API.md |
 

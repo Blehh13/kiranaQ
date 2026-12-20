@@ -62,6 +62,13 @@
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
+/* The guided tour: a yellow line with an ink casing around one part of the screen, and the rest dimmed. */
+.kq-spot { position: fixed; z-index: 25; padding: 0; border: 3px solid var(--kq-accent); border-radius: 14px; box-shadow: 0 0 0 2px #0b0b0b, 0 0 0 200vmax rgb(9 9 9 / 0.5); cursor: pointer; clip-path: inset(-200vmax); transition: left 0.18s, top 0.18s, width 0.18s, height 0.18s; }
+.dark .kq-spot { box-shadow: 0 0 0 2px #0b0b0b, 0 0 0 200vmax rgb(0 0 0 / 0.6); }
+.kq-fade-in { animation: kq-fade 0.18s ease-out; }
+.kq-nudge { animation: kq-nudge 0.36s ease-out; }
+@keyframes kq-nudge { 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+
 /* Street tiles in greyscale, so the only colour on a map is the route. */
 .maplibregl-map { font: inherit !important; background: var(--kq-sunken) !important; }
 .maplibregl-canvas { filter: grayscale(1) contrast(0.95); }
